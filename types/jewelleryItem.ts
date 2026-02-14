@@ -1,3 +1,5 @@
+import { ImageSourcePropType } from "react-native";
+
 export enum Category {
   Ring = "ring",
   Necklace = "necklace",
@@ -11,6 +13,6 @@ export interface JewelleryItem {
   category: Category;
   description: string;
   price: number;
-  photo: string;
+  photo: ImageSourcePropType;
   isFavourite: boolean;
 }
