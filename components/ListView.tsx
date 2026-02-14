@@ -2,7 +2,6 @@ import { FlatList, StyleSheet,Text ,View} from "react-native";
 import { JewelleryItem } from "../types/jewelleryItem";
 import ItemList from "./ItemList";
 
-
 interface ListViewProps {
     data: JewelleryItem[];
     onToggleFavourite: (id: number) => void;
