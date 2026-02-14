@@ -40,6 +40,14 @@ const styles = StyleSheet.create({
         backgroundColor: "white",
         borderRadius: 12,
         padding: 10,
+        marginVertical: 6,
+        marginHorizontal: 12,
+        alignItems: "center",
+        shadowColor: "black",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+        elevation: 3,
     },
     image:{
         width: 60,
@@ -56,11 +64,13 @@ const styles = StyleSheet.create({
         color:"black",
     },
     price:{
-        fontSize:14,
+        fontSize:12,
+        fontWeight:"500",
         color: "orange",
         marginTop:5,
     },
     action:{
-        flexDirection:"row",        
+        flexDirection:"row",  
+        gap: 10,      
     }
 })

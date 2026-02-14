@@ -37,16 +37,16 @@ export default function(props: ItemCardProps){
 
 const styles = StyleSheet.create({
     card:{
-    backgroundColor: "#fff",
-    borderRadius: 12,
-    margin: 6,
-    flex: 1,
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
-    overflow: "hidden",
+        backgroundColor: "#fff",
+        borderRadius: 12,
+        margin: 6,
+        flex: 1,
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+        elevation: 3,
+        overflow: "hidden",
     },
     image:{
         width: "100%",
