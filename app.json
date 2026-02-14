@@ -4,7 +4,7 @@
     "slug": "assignment-1-Linyue-dev",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/images/ring1.jpg",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "splash": {
