@@ -1,6 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
-import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
-
+import { StyleSheet, Text, View,} from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import Header from './components/Header';
 import ListView from './components/ListView';
 import { useState } from 'react';
@@ -23,24 +23,26 @@ export default function App() {
   }
 
   return (
-    <SafeAreaView style={{ flex:1}}>
-      <Header />
-      <ViewToggle viewMode={viewMode} onToggle={setViewModel}/>
-      {viewMode === "card" ? 
-        (
-            <CardView 
-            data={items} 
-            onToggleFavourite={handleToggleFavourite} 
-            onDelete={handleDelete}
-            />
-        ) : (
-            <ListView 
-            data={items} 
-            onToggleFavourite={handleToggleFavourite} 
-            onDelete={handleDelete}
-            />
-      )}
-    </SafeAreaView>
+    <SafeAreaProvider>    
+      <SafeAreaView style={{ flex:1}}>
+        <Header />
+        <ViewToggle viewMode={viewMode} onToggle={setViewModel}/>
+        {viewMode === "card" ? 
+          (
+              <CardView 
+              data={items} 
+              onToggleFavourite={handleToggleFavourite} 
+              onDelete={handleDelete}
+              />
+          ) : (
+              <ListView 
+              data={items} 
+              onToggleFavourite={handleToggleFavourite} 
+              onDelete={handleDelete}
+              />
+        )}
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
