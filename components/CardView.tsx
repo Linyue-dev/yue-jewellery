@@ -29,6 +29,6 @@ export default function CardView(props: CardViewProps){
 
 const styles = StyleSheet.create({
     container:{
-        padding: 6,
+         paddingHorizontal: 12,
     }
 })

@@ -14,10 +14,8 @@ interface ListViewProps {
  */
 export default function ListView(props: ListViewProps){
     const data = props.data;
-
     return(
         <FlatList
-           style={{ flex: 1 }}
            data={data}
            keyExtractor={(item) => item.id.toString()}
            contentContainerStyle={styles.container}
@@ -29,6 +27,7 @@ export default function ListView(props: ListViewProps){
 
 const styles = StyleSheet.create({
     container:{
-        padding: 6,
+        paddingHorizontal: 12,
+        flex: 1
     }
 })

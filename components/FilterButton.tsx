@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     flexGrow: 0
   },
   chip: {
-    paddingHorizontal: 20,
+    paddingHorizontal: 18,
     paddingVertical: 4,
     borderRadius: 20,
     backgroundColor: "#f0f0f0",

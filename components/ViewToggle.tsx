@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
         borderColor: "#ddd",
     },
     button:{
-        paddingVertical: 6,
+        paddingVertical: 4,
         paddingHorizontal: 10,
     },
     activeButton: {
