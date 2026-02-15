@@ -1,22 +1,39 @@
-import { Pressable, View ,Text, StyleSheet} from "react-native";
+import { Pressable, View,Text, StyleSheet} from "react-native";
 
-export enum ViewMode {
-  List = "list",
-  Card = "card",
-}
+export type ViewMode = "list" | "card";
+
+/**
+ * Props for ViewToggle component.
+ */
 interface ViewToggleProps {
     viewMode: ViewMode;
     onToggle: (mode: ViewMode) => void;
 }
 
-export default function(props: ViewToggleProps){
+/**
+ * Toggle between list and card view modes.
+ */
+export default function ViewToggle(props: ViewToggleProps){
     return(
         <View style={styles.container}>
-            <Pressable onPress={() => props.onToggle(ViewMode.List)}>
-                <Text>☰</Text>
+            <Pressable 
+                onPress={() => props.onToggle("list")}            
+                style={[
+                    styles.button,
+                    props.viewMode === "list" ? styles.activeButton : null
+                ]}
+            >
+                <Text style={styles.icon}>☰</Text>
             </Pressable>
-            <Pressable onPress={() => props.onToggle(ViewMode.Card)}>
-                <Text>▦</Text>
+
+            <Pressable 
+                onPress={() => props.onToggle("card")}
+                style={[
+                    styles.button,
+                    props.viewMode === "card" ? styles.activeButton : null
+                ]}                
+            >
+                <Text style={styles.icon}>▦</Text>
             </Pressable>        
         </View>
     );
@@ -26,6 +43,20 @@ const styles = StyleSheet.create({
     container:{
         flexDirection: "row",
         borderRadius: 8,
-        borderWidth: 1,
+        borderColor: "#ddd",
+    },
+    button:{
+        paddingVertical: 6,
+        paddingHorizontal: 10,
+    },
+    activeButton: {
+        backgroundColor: "#f0e6d3",
+    },
+    icon: {
+        fontSize: 18,
+        color: "#888",
+    },
+    activeIcon: {
+        color: "#a67c28",
     },
 })

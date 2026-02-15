@@ -5,13 +5,15 @@ import Header from './components/Header';
 import ListView from './components/ListView';
 import { useState } from 'react';
 import jewelleryData from './data/jewellery';
- import ViewToggle, { ViewMode } from './components/ViewToggle';
+ import ViewToggle  from './components/ViewToggle';
 import CardView from './components/CardView';
+import FilterButtons from './components/FilterButton';
+import { Category } from './types/jewelleryItem';
 
 export default function App() {
   const [items, setItems] = useState(jewelleryData);
-  const [viewMode, setViewModel] = useState<ViewMode>(ViewMode.Card);
-
+  const [viewMode, setViewMode] = useState<"list" | "card">("card");
+  const [selectedCategory, setSelectedCategory] = useState<Category | "all">("all")
   const handleToggleFavourite = (id: number) =>{
     setItems(items.map(item =>
       item.id === id? {...item, isFavourite: !item.isFavourite} : item
@@ -22,21 +24,28 @@ export default function App() {
     setItems(items.filter(item => item.id !== id))
   }
 
+  const filteredItems =  selectedCategory === "all" 
+    ? items
+    : items.filter(item => item.category === selectedCategory);
   return (
     <SafeAreaProvider>    
       <SafeAreaView style={{ flex:1}}>
         <Header />
-        <ViewToggle viewMode={viewMode} onToggle={setViewModel}/>
+        <ViewToggle viewMode={viewMode} onToggle={setViewMode}/>
+        <FilterButtons
+          selectedCategory={selectedCategory}
+          onSelectCategory={setSelectedCategory}
+        />
         {viewMode === "card" ? 
           (
               <CardView 
-              data={items} 
+              data={filteredItems} 
               onToggleFavourite={handleToggleFavourite} 
               onDelete={handleDelete}
               />
           ) : (
               <ListView 
-              data={items} 
+              data={filteredItems} 
               onToggleFavourite={handleToggleFavourite} 
               onDelete={handleDelete}
               />

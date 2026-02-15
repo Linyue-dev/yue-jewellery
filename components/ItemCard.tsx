@@ -1,13 +1,19 @@
 import { View ,Image,Text,Pressable,StyleSheet} from "react-native";
 import { JewelleryItem } from "../types/jewelleryItem";
 
+/**
+ * Props for ItemCard component.
+ */
 interface ItemCardProps {
     item: JewelleryItem,
     onToggleFavourite: (id: number) => void,
     onDelete: (id: number) => void;
 }
 
-export default function(props: ItemCardProps){
+/**
+ * Displays a jewellery item card.
+ */
+export default function ItemCard(props: ItemCardProps){
     const item = props.item;
     const onToggleFavourite = props.onToggleFavourite;
     const onDelete = props.onDelete;

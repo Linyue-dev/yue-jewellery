@@ -1,13 +1,17 @@
 import { View, Image, Text, Pressable,StyleSheet } from "react-native";
 import { JewelleryItem } from "../types/jewelleryItem";
 
-
+/**
+ * Props for ItemList component.
+ */
 interface ItemListProp {
     item: JewelleryItem;
     onToggleFavourite: (id: number) => void;
     onDelete: (id: number) => void;
 }
-
+/**
+ * Displays a jewellery item list.
+ */
 export default function ItemList(props: ItemListProp){
     const item = props.item;
     const onToggleFavourite = props.onToggleFavourite;
