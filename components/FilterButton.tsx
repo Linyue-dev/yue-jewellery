@@ -37,7 +37,7 @@ export default function FilterButton(props: FilterButtonsProps) {
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.container}
-        style={{ flexGrow: 0 }}
+        style={styles.container}
     >
       {categories.map(category => (
         <Pressable
@@ -66,6 +66,7 @@ const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 12,
     paddingVertical: 8,
+    flexGrow: 0
   },
   chip: {
     paddingHorizontal: 20,

@@ -6,9 +6,9 @@ import { useState } from 'react';
 import jewelleryData from './data/jewellery';
  import ViewToggle  from './components/ViewToggle';
 import CardView from './components/CardView';
-import FilterButtons from './components/FilterButton';
 import { Category } from './types/jewelleryItem';
-import SortButtons, { SortOption } from './components/SortButton';
+import SortButton, { SortOption } from './components/SortButton';
+import FilterButton from './components/FilterButton';
 
 export default function App() {
   const items = jewelleryData;
@@ -25,19 +25,18 @@ export default function App() {
 });
   return (
     <SafeAreaProvider>    
-      <SafeAreaView style={{ flex:1}}>
+      <SafeAreaView style={styles.container}>
         <Header />
-        <View style={{flexDirection : "row",alignItems: "center", justifyContent: "space-between", paddingHorizontal: 12, zIndex: 10}}>
+        <View style={styles.toolbar}>
           <ViewToggle viewMode={viewMode} onToggle={setViewMode}/>
-          <SortButtons selectedSort={selectedSort} onSelectSort={setSelectedSort} />
+          <SortButton selectedSort={selectedSort} onSelectSort={setSelectedSort} />
         </View>       
-        <FilterButtons
+        <FilterButton
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
         />
-        {viewMode === "card" ? 
-          ( <CardView data={sortedItems} />)          
-           : ( <ListView data={sortedItems} /> )}
+          {viewMode === "card" ? ( <CardView data={sortedItems} />)     
+          : ( <ListView data={sortedItems} /> )}      
       </SafeAreaView>
     </SafeAreaProvider>
   );
@@ -47,7 +46,13 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+  },
+  toolbar:{
+    flexDirection : "row",
+    alignItems: "center", 
+    justifyContent: "space-between", 
+    paddingHorizontal: 12, 
+    zIndex: 10,
+    marginBottom:10
   },
 });
