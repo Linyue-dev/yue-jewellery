@@ -6,16 +6,12 @@ import { JewelleryItem } from "../types/jewelleryItem";
  */
 interface ItemListProp {
     item: JewelleryItem;
-    onToggleFavourite: (id: number) => void;
-    onDelete: (id: number) => void;
 }
 /**
  * Displays a jewellery item list.
  */
 export default function ItemList(props: ItemListProp){
     const item = props.item;
-    const onToggleFavourite = props.onToggleFavourite;
-    const onDelete = props.onDelete;
     return(
         <View style={styles.list}>
             <Image
@@ -25,14 +21,6 @@ export default function ItemList(props: ItemListProp){
             <View style={styles.info}>
                 <Text style={styles.title}>{item.title}</Text>
                 <Text style={styles.price}>{item.price}</Text>
-            </View>
-            <View style={styles.action}>
-                <Pressable onPress={() => onToggleFavourite(item.id)}>
-                    <Text>{item.isFavourite ? "❤️" : "🤍"}</Text>
-                </Pressable>
-                <Pressable onPress={() => onDelete(item.id)}>
-                    <Text>🗑️</Text>
-                </Pressable>
             </View>
         </View>
     )
@@ -73,8 +61,4 @@ const styles = StyleSheet.create({
         color: "orange",
         marginTop:5,
     },
-    action:{
-        flexDirection:"row",  
-        gap: 10,      
-    }
 })

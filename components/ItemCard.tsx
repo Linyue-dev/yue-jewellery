@@ -6,8 +6,6 @@ import { JewelleryItem } from "../types/jewelleryItem";
  */
 interface ItemCardProps {
     item: JewelleryItem,
-    onToggleFavourite: (id: number) => void,
-    onDelete: (id: number) => void;
 }
 
 /**
@@ -15,8 +13,6 @@ interface ItemCardProps {
  */
 export default function ItemCard(props: ItemCardProps){
     const item = props.item;
-    const onToggleFavourite = props.onToggleFavourite;
-    const onDelete = props.onDelete;
 
     return(
             <View style={styles.card}>
@@ -28,14 +24,6 @@ export default function ItemCard(props: ItemCardProps){
                     <Text style={styles.title} numberOfLines={2}>{item.title}</Text>
                     <Text style={styles.description} numberOfLines={2}>{item.description}</Text>
                     <Text style={styles.price}>{item.price}</Text>
-                </View>
-                <View style={styles.action}>
-                    <Pressable onPress={() => onToggleFavourite(item.id)}>
-                        <Text>{item.isFavourite ? "❤️" : "🤍"}</Text>
-                    </Pressable>
-                    <Pressable onPress={() => onDelete(item.id)}>
-                        <Text>🗑️</Text>
-                    </Pressable>
                 </View>
             </View>
     )
@@ -90,11 +78,5 @@ const styles = StyleSheet.create({
         fontSize: 14,
         fontWeight: "600",
         color:"orange"
-    },
-    action:{
-        flexDirection:"row",
-        paddingBottom: 10,
-        justifyContent: "space-between",
-        paddingHorizontal: 10,
     },
 })

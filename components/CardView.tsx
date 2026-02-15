@@ -7,8 +7,6 @@ import ItemCard from "./ItemCard";
  */
 interface CardViewProps {
     data: JewelleryItem[];
-    onToggleFavourite: (id: number) => void;
-    onDelete: (id: number) => void;
 }
 
 /**
@@ -17,8 +15,6 @@ interface CardViewProps {
  */
 export default function CardView(props: CardViewProps){
     const data = props.data;
-    const onToggleFavourite = props.onToggleFavourite;
-    const onDelete = props.onDelete;
 
     return(
         <FlatList
@@ -26,13 +22,7 @@ export default function CardView(props: CardViewProps){
            keyExtractor={(item) => item.id.toString()}
            numColumns={2}
            contentContainerStyle={styles.container}
-           renderItem={({item}) =>(
-            <ItemCard 
-                item={item}
-                onToggleFavourite={onToggleFavourite}
-                onDelete={onDelete}
-            />
-           )}
+           renderItem={({item}) =>( <ItemCard item={item} />)}            
         />      
     )
 }

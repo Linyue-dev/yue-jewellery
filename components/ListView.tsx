@@ -7,8 +7,6 @@ import ItemList from "./ItemList";
  */
 interface ListViewProps {
     data: JewelleryItem[];
-    onToggleFavourite: (id: number) => void;
-    onDelete: (id: number) => void;
 }
 /**
  * ListView
@@ -16,8 +14,6 @@ interface ListViewProps {
  */
 export default function ListView(props: ListViewProps){
     const data = props.data;
-    const onToggleFavourite = props.onToggleFavourite;
-    const onDelete = props.onDelete;
 
     return(
         <FlatList
@@ -26,12 +22,7 @@ export default function ListView(props: ListViewProps){
            keyExtractor={(item) => item.id.toString()}
            contentContainerStyle={styles.container}
            renderItem={({item}) =>(
-            <ItemList 
-                item={item}
-                onToggleFavourite={onToggleFavourite}
-                onDelete={onDelete}
-            />
-           )}
+            <ItemList item={item}/> )}
         />      
     )
 }
