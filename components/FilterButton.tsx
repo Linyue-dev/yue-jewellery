@@ -28,10 +28,10 @@ const categories: CategoryFilter[] = [
 ];
 
 /**
- * FilterButtons
+ * FilterButton
  * Displays horizontal buttons for selecting item categories.
  */
-export default function FilterButtons(props: FilterButtonsProps) {
+export default function FilterButton(props: FilterButtonsProps) {
   return (
     <ScrollView
         horizontal

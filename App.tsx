@@ -1,4 +1,3 @@
-import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View,} from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import Header from './components/Header';
@@ -9,47 +8,36 @@ import jewelleryData from './data/jewellery';
 import CardView from './components/CardView';
 import FilterButtons from './components/FilterButton';
 import { Category } from './types/jewelleryItem';
+import SortButtons, { SortOption } from './components/SortButton';
 
 export default function App() {
-  const [items, setItems] = useState(jewelleryData);
+  const items = jewelleryData;
   const [viewMode, setViewMode] = useState<"list" | "card">("card");
-  const [selectedCategory, setSelectedCategory] = useState<Category | "all">("all")
-  const handleToggleFavourite = (id: number) =>{
-    setItems(items.map(item =>
-      item.id === id? {...item, isFavourite: !item.isFavourite} : item
-    ));
-  };
-
-  const handleDelete = (id: number) =>{
-    setItems(items.filter(item => item.id !== id))
-  }
-
+  const [selectedCategory, setSelectedCategory] = useState<Category | "all">("all");
+  const [selectedSort, setSelectedSort] = useState<SortOption>("default");
   const filteredItems =  selectedCategory === "all" 
     ? items
     : items.filter(item => item.category === selectedCategory);
+  const sortedItems = [...filteredItems].sort((a, b) => {
+  if (selectedSort === "priceLow") return a.price - b.price;
+  if (selectedSort === "priceHigh") return b.price - a.price;
+  return 0;
+});
   return (
     <SafeAreaProvider>    
       <SafeAreaView style={{ flex:1}}>
         <Header />
-        <ViewToggle viewMode={viewMode} onToggle={setViewMode}/>
+        <View style={{flexDirection : "row",alignItems: "center", justifyContent: "space-between", paddingHorizontal: 12, zIndex: 10}}>
+          <ViewToggle viewMode={viewMode} onToggle={setViewMode}/>
+          <SortButtons selectedSort={selectedSort} onSelectSort={setSelectedSort} />
+        </View>       
         <FilterButtons
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
         />
         {viewMode === "card" ? 
-          (
-              <CardView 
-              data={filteredItems} 
-              onToggleFavourite={handleToggleFavourite} 
-              onDelete={handleDelete}
-              />
-          ) : (
-              <ListView 
-              data={filteredItems} 
-              onToggleFavourite={handleToggleFavourite} 
-              onDelete={handleDelete}
-              />
-        )}
+          ( <CardView data={sortedItems} />)          
+           : ( <ListView data={sortedItems} /> )}
       </SafeAreaView>
     </SafeAreaProvider>
   );
