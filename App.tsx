@@ -1,10 +1,10 @@
-import { StyleSheet, Text, View,} from 'react-native';
+import { StyleSheet, View,} from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import Header from './components/Header';
 import ListView from './components/ListView';
 import { useState } from 'react';
 import jewelleryData from './data/jewellery';
- import ViewToggle  from './components/ViewToggle';
+import ViewToggle  from './components/ViewToggle';
 import CardView from './components/CardView';
 import { Category } from './types/jewelleryItem';
 import SortButton, { SortOption } from './components/SortButton';
@@ -19,12 +19,12 @@ export default function App() {
     ? items
     : items.filter(item => item.category === selectedCategory);
   const sortedItems = [...filteredItems].sort((a, b) => {
-  if (selectedSort === "priceLow") return a.price - b.price;
-  if (selectedSort === "priceHigh") return b.price - a.price;
-  return 0;
-});
+    if (selectedSort === "priceLow") return a.price - b.price;
+    if (selectedSort === "priceHigh") return b.price - a.price;
+    return 0;
+  });
   return (
-    <SafeAreaProvider>    
+    <SafeAreaProvider >    
       <SafeAreaView style={styles.container}>
         <Header />
         <View style={styles.toolbar}>
@@ -35,8 +35,11 @@ export default function App() {
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
         />
-          {viewMode === "card" ? ( <CardView data={sortedItems} />)     
-          : ( <ListView data={sortedItems} /> )}      
+        <View style={{ flex: 1 }}>
+           {viewMode === "card" ?   ( <CardView data={sortedItems} />)  
+            : ( <ListView data={sortedItems} /> )}
+        </View>
+        
       </SafeAreaView>
     </SafeAreaProvider>
   );
@@ -51,8 +54,8 @@ const styles = StyleSheet.create({
     flexDirection : "row",
     alignItems: "center", 
     justifyContent: "space-between", 
-    paddingHorizontal: 12, 
+    paddingHorizontal: 18, 
     zIndex: 10,
-    marginBottom:10
+    marginBottom:8
   },
 });

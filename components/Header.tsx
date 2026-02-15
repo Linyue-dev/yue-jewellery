@@ -6,7 +6,9 @@ import { View ,Text, StyleSheet} from "react-native";
 export default function Header(){
     return(
         <View style={styles.container}>
-            <Text style={styles.logo}>Yue</Text>
+          <View style={styles.logo}>
+            <Text style={styles.logoText} >Yue</Text>
+          </View>            
             <Text style={styles.title}>Jewellery</Text>
         </View>
     )
@@ -17,14 +19,22 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: 'center',
     justifyContent: 'center',
+    marginBottom:10
   },
   logo:{
-    backgroundColor: "orange",
+    backgroundColor: "#f5c542",
     borderRadius:10,
     padding:10,
-    fontSize:30
+    fontSize:30,
+    marginRight:10,    
+  },
+  logoText:{
+    fontSize:20,
+    fontWeight: "800",
+    color: "white",    
   },
   title: {
-    fontSize:24
+    fontSize:24,
+    fontWeight:500
   }
 });
