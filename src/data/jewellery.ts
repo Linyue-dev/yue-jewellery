@@ -8,7 +8,7 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Hand-carved magpie and plum blossom motif on solid s990 silver, symbolizing joy and good fortune in Chinese tradition.",
     price: 89,
-    photo: require("../assets/images/ring1.jpg"),
+    photo: require("./../../assets/images/ring1.jpg"),
     isFavourite: false,
   },
   {
@@ -18,7 +18,7 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Intricately crafted peony flower with dangling tassel detail, inspired by Tang dynasty floral artistry.",
     price: 75,
-    photo: require("../assets/images/ring2.jpg"),
+    photo: require("./../../assets/images/ring2.jpg"),
     isFavourite: false,
   },
   {
@@ -28,7 +28,7 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Traditional double happiness symbol pendant in polished s925 silver, a timeless blessing for love and harmony.",
     price: 68,
-    photo: require("../assets/images/necklace1.jpg"),
+    photo: require("./../../assets/images/necklace1.jpg"),
     isFavourite: false,
   },
   {
@@ -39,7 +39,7 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Gold-gilded butterfly pendant with hand-painted cloisonné enamel in vibrant colours, blending Qing dynasty craft with modern elegance.",
     price: 120,
-    photo: require("../assets/images/necklace2.jpg"),
+    photo: require("./../../assets/images/necklace2.jpg"),
     isFavourite: false,
   },
   {
@@ -49,7 +49,7 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Minimalist 4mm sterling silver beads strung on elastic cord, smooth and comfortable for everyday wear.",
     price: 45,
-    photo: require("../assets/images/bracelet1.jpg"),
+    photo: require("./../../assets/images/bracelet1.jpg"),
     isFavourite: false,
   },
   {
@@ -59,7 +59,7 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Natural south red agate beads paired with silver accents, believed to bring warmth, vitality, and protection in Chinese folklore.",
     price: 98,
-    photo: require("../assets/images/bracelet2.jpg"),
+    photo: require("./../../assets/images/bracelet2.jpg"),
     isFavourite: false,
   },
   {
@@ -69,7 +69,7 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Delicate lotus pod design with tiny jingling bells, representing purity and new beginnings in Buddhist symbolism.",
     price: 56,
-    photo: require("../assets/images/earring1.jpg"),
+    photo: require("./../../assets/images/earring1.jpg"),
     isFavourite: false,
   },
   {
@@ -79,7 +79,7 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Natural freshwater pearls set in minimalist s925 silver studs, elegant and versatile for any occasion.",
     price: 38,
-    photo: require("../assets/images/earring2.jpg"),
+    photo: require("./../../assets/images/earring2.jpg"),
     isFavourite: false,
   },
 ];

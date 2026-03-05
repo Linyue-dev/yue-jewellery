@@ -1,6 +1,7 @@
 import { FlatList,StyleSheet } from "react-native";
-import { JewelleryItem } from "../types/jewelleryItem";
+
 import ItemCard from "./ItemCard";
+import { JewelleryItem } from "../types/jewelleryItem";
 
 /**
  * Props for CardView component.

@@ -1,6 +1,6 @@
 import { FlatList, StyleSheet,Text ,View} from "react-native";
-import { JewelleryItem } from "../types/jewelleryItem";
 import ItemList from "./ItemList";
+import { JewelleryItem } from "../types/jewelleryItem";
 
 /**
  * Props for ListView component.
