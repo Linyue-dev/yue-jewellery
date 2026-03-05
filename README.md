@@ -1,50 +1,163 @@
-# Welcome to your Expo app 👋
+# Yue Jewellery
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## App Concept
 
-## Get started
+Yue Jewellery is a cross-platform mobile jewellery catalogue app where users can browse, add, and manage a collection of rings, necklaces, bracelets, and earrings — with category filtering, price filtering, sorting, and switchable list/grid views.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## TypeScript Interface
 
-2. Start the app
+```typescript
+enum Category {
+  Ring = "ring",
+  Necklace = "necklace",
+  Bracelet = "bracelet",
+  Earring = "earring",
+}
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+interface JewelleryItem {
+  id: number;
+  title: string;
+  category: Category;
+  description: string;
+  price: number;
+  photo: string;
+  isFavourite: boolean;
+}
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## UI Sketches
 
-To learn more about developing your project with Expo, look at the following resources:
+![Wireframe](wireframe.png)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+**Row 1 — Home Screen Views:**
 
-## Join the community
+- **List View (filtered):** Products displayed as horizontal rows in a FlatList. The "ring" chip is selected, filtering to show only rings. Each row shows a thumbnail, title, price, and favourite toggle.
+- **Card View (home):** All products shown in a 2-column grid with image-focused cards. The "All" chip is selected, displaying every item. Each card has a favourite toggle.
+- **Product Detail:** Tapping an item pushes the detail screen onto the stack, showing full-size image, title, description, category, price, with Edit, Favourite, and Delete actions.
+- **Delete Confirmation:** Delete is triggered via Alert.alert() from the detail screen.
 
-Join our community of developers creating universal apps.
+**Row 2 — CRUD & Favourites:**
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Create Product:** Presented as a modal with inputs for title, category (dropdown), price, and description.
+- **Edit Product:** Pushed onto the stack with pre-filled inputs for title, category, price, and description.
+- **Favourites Tab:** Displays only items where isFavourite is true, with the same card/list layout. Tapping an item navigates to Product Detail.
+
+**Shared across all views:** Header (Yue logo + title), Sort dropdown, View toggle, Category chips (All / Ring / Earring / Bracelet / Necklace), and Tab bar (Home / Favourites).
+
+---
+
+## Route Plan
+
+### Main Routes (Tabs)
+
+| Route                | Screen                                               |
+| -------------------- | ---------------------------------------------------- |
+| `/`                  | Root (redirects to /home)                            |
+| `/(tabs)/home`       | Product catalogue with filter, sort, and view toggle |
+| `/(tabs)/favourites` | Favourite items list                                 |
+
+### Item-level Routes (Stack)
+
+| Route              | Screen                                             |
+| ------------------ | -------------------------------------------------- |
+| `/home/[id]`       | Product detail (pushed onto stack)                 |
+| `/home/[id]/edit`  | Edit product (pushed onto stack)                   |
+| `/favourites/[id]` | Product detail from favourites (pushed onto stack) |
+
+### Other Routes
+
+| Route          | Screen                                  |
+| -------------- | --------------------------------------- |
+| `/home/create` | Create new product (presented as modal) |
+
+### Not Actual Routes
+
+- **Delete:** Triggered via `Alert.alert()` from detail screen
+- **Filter/Sort/View Toggle:** UI state within /home, not separate routes
+- **Favourite toggle:** Action on item card, not a route
+
+---
+
+## State Diagram
+
+```mermaid
+stateDiagram-v2
+    [*] --> Home
+
+    Home --> ProductDetail : tap item
+    Home --> CreateProduct : tap + button
+    Home --> Favourites : tab button
+
+    ProductDetail --> Home : back
+    ProductDetail --> EditProduct : tap edit
+    ProductDetail --> DeleteAlert : tap delete
+
+    EditProduct --> ProductDetail : save / cancel
+
+    CreateProduct --> Home : save / cancel
+
+    DeleteAlert --> Home : confirm
+    DeleteAlert --> ProductDetail : cancel
+
+    Favourites --> Home : tab button
+    Favourites --> FavProductDetail : tap item
+
+    FavProductDetail --> Favourites : back
+    FavProductDetail --> EditProduct : tap edit
+    FavProductDetail --> DeleteAlert : tap delete
+```
+
+---
+
+## Component List
+
+| Component       | Description                                                                             |
+| --------------- | --------------------------------------------------------------------------------------- |
+| `Header`        | Yue logo and app title                                                                  |
+| `SortButtons`   | Dropdown for sort options (Default / Price ↑ / Price ↓)                                 |
+| `ViewToggle`    | Button to switch between list view and card view                                        |
+| `FilterButtons` | Horizontal chips to filter by category (All / Ring / Earring / Bracelet / Necklace)     |
+| `ItemCard`      | Single product card for card view — shows photo, title, price, favourite toggle         |
+| `ItemList`      | Single product row for list view — shows thumbnail, title, price, favourite toggle      |
+| `CardView`      | FlatList container with 2-column grid rendering ItemCard components                     |
+| `ListView`      | FlatList container with single column rendering ItemList components                     |
+| `ProductDetail` | Full detail screen with image, title, description, category, price, edit/delete buttons |
+| `CreateProduct` | Modal form to add a new item (title, category, price, description)                      |
+| `EditProduct`   | Form screen to edit an existing item, pre-filled with current values                    |
+
+---
+
+## Filter Options
+
+### Category Filter
+
+Horizontal chips — select one at a time:
+
+- **All** (home)
+- Ring
+- Earring
+- Bracelet
+- Necklace
+
+### Price Filter
+
+Preset price ranges:
+
+- Under $50
+- $50 – $100
+- $100 – $200
+- Over $200
+
+### Sort
+
+- Price: Low → High
+- Price: High → Low
+
+### View Toggle
+
+- List View (compact rows)
+- Grid View (2-column cards)
