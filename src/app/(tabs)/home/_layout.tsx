@@ -1,9 +1,16 @@
 import { Stack } from "expo-router";
 
-export default function FavouritesLayout() {
+export default function HomeLayout() {
   return (
     <Stack>
       <Stack.Screen name="index" options={{ headerShown: false }} />
+      <Stack.Screen
+        name="create"
+        options={{
+          presentation: "modal",
+          title: "Add Item",
+        }}
+      />
     </Stack>
   );
 }

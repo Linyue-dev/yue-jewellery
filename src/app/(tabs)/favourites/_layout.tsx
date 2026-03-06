@@ -1,6 +1,6 @@
 import { Stack } from "expo-router";
 
-export default function HomeLayout() {
+export default function FavouritesLayout() {
   return (
     <Stack>
       <Stack.Screen name="favourites" options={{ headerShown: false }} />

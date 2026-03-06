@@ -1,5 +1,6 @@
-import { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { router } from "expo-router";
+import { useContext, useState } from "react";
+import { Button, StyleSheet, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import CardView from "../../../components/CardView";
 import FilterButton from "../../../components/FilterButton";
@@ -7,20 +8,46 @@ import Header from "../../../components/Header";
 import ListView from "../../../components/ListView";
 import SortButton, { SortOption } from "../../../components/SortButton";
 import ViewToggle from "../../../components/ViewToggle";
-import jewelleryData from "../../../data/jewellery";
 import { Category } from "../../../types/jewelleryItem";
+import { JewelleryContext } from "./../../../context/JewelleryContext";
 
+/**
+ * Home screen of the jewellery app.
+ *
+ * Responsibilities:
+ * - Reads jewellery items from JewelleryContext
+ * - Filters items by selected category
+ * - Sorts items by selected price option
+ * - Switches between card and list view modes
+ * - Navigates to the create item screen
+ */
 export default function App() {
-  const items = jewelleryData;
+  /** Get all jewellery items from global context */
+  const { items } = useContext(JewelleryContext)!;
+  /** Controls whether items are shown as cards or list rows */
   const [viewMode, setViewMode] = useState<"list" | "card">("card");
+  /** Stores the currently selected category filter */
   const [selectedCategory, setSelectedCategory] = useState<Category | "all">(
     "all",
   );
+  /** Stores the currently selected sorting option */
   const [selectedSort, setSelectedSort] = useState<SortOption>("default");
+
+  /**
+   * Filters items by category.
+   * If "all" is selected, all items are displayed.
+   */
   const filteredItems =
     selectedCategory === "all"
       ? items
       : items.filter((item) => item.category === selectedCategory);
+
+  /**
+   * Sorts filtered items based on the selected sort option.
+   * - priceLow: ascending price
+   * - priceHigh: descending price
+   * - default: original order
+   */
   const sortedItems = [...filteredItems].sort((a, b) => {
     if (selectedSort === "priceLow") return a.price - b.price;
     if (selectedSort === "priceHigh") return b.price - a.price;
@@ -29,7 +56,9 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container}>
+        {/* App header */}
         <Header />
+        {/* Toolbar for view toggle and sorting */}
         <View style={styles.toolbar}>
           <ViewToggle viewMode={viewMode} onToggle={setViewMode} />
           <SortButton
@@ -37,10 +66,15 @@ export default function App() {
             onSelectSort={setSelectedSort}
           />
         </View>
+
+        {/* Navigate to create item screen */}
+        <Button title="+" onPress={() => router.push("/(tabs)/home/create")} />
+        {/* Category filter button */}
         <FilterButton
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
         />
+        {/* Main content area */}
         <View style={{ flex: 1 }}>
           {viewMode === "card" ? (
             <CardView data={sortedItems} />
@@ -52,7 +86,7 @@ export default function App() {
     </SafeAreaProvider>
   );
 }
-
+/** Styles for the App component */
 const styles = StyleSheet.create({
   container: {
     flex: 1,
