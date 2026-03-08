@@ -53,6 +53,10 @@ export default function App() {
     if (selectedSort === "priceHigh") return b.price - a.price;
     return 0;
   });
+
+  const handleDetail = (id: number) => {
+    router.push(`/home/${id}`);
+  };
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container}>
@@ -77,15 +81,22 @@ export default function App() {
         {/* Main content area */}
         <View style={{ flex: 1 }}>
           {viewMode === "card" ? (
-            <CardView data={sortedItems} />
+            <CardView
+              data={sortedItems}
+              onPress={(id) => router.push(`/home/${id}`)}
+            />
           ) : (
-            <ListView data={sortedItems} />
+            <ListView
+              data={sortedItems}
+              onPress={(id) => router.push(`/home/${id}`)}
+            />
           )}
         </View>
       </SafeAreaView>
     </SafeAreaProvider>
   );
 }
+
 /** Styles for the App component */
 const styles = StyleSheet.create({
   container: {
