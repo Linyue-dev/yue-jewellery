@@ -1,13 +1,16 @@
 import { JewelleryContext } from "@/src/context/JewelleryContext";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useContext } from "react";
 import { Button, Image, StyleSheet, Text, View } from "react-native";
 
-export default function ProductionDetail() {
+export default function ProductionDetailScreen() {
   const { id } = useLocalSearchParams();
   const { items } = useContext(JewelleryContext)!;
   const item = items.find((item) => item.id === Number(id));
 
+  const handleUpdate = () => {
+    router.push(`/home/${id}/edit`);
+  };
   return (
     <View style={styles.container}>
       <Image source={item?.photo} style={styles.image} />
@@ -20,7 +23,7 @@ export default function ProductionDetail() {
         <Text>${item?.price}</Text>
       </View>
       <View>
-        <Button title="Edit" />
+        <Button title="Edit" onPress={handleUpdate} />
         <Button title="Edelete" />
       </View>
     </View>

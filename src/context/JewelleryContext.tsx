@@ -10,6 +10,7 @@ import { JewelleryItem } from "../types/jewelleryItem";
 type JewelleryContextType = {
   items: JewelleryItem[];
   addItem: (item: JewelleryItem) => void;
+  updateItem: (updated: JewelleryItem) => void;
 };
 
 /**
@@ -42,11 +43,22 @@ export function JewelleryProvider({ children }: { children: ReactNode }) {
   const addItem = (item: JewelleryItem) => {
     setItems((prev) => [...prev, item]);
   };
+
+  /**
+   * Eidt a jewellery item.
+   * @param updated - edit jewellery itmes.
+   */
+  const updateItem = (updated: JewelleryItem) => {
+    setItems((prev) =>
+      prev.map((item) => (item.id === updated.id ? updated : item)),
+    );
+  };
+
   /**
    * Provides the jewellery state and actions to child components.
    */
   return (
-    <JewelleryContext.Provider value={{ items, addItem }}>
+    <JewelleryContext.Provider value={{ items, addItem, updateItem }}>
       {children}
     </JewelleryContext.Provider>
   );
