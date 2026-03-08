@@ -12,6 +12,7 @@ type JewelleryContextType = {
   addItem: (item: JewelleryItem) => void;
   updateItem: (updated: JewelleryItem) => void;
   deleteItem: (id: number) => void;
+  toggleFavourite: (id: number) => void;
 };
 
 /**
@@ -59,12 +60,20 @@ export function JewelleryProvider({ children }: { children: ReactNode }) {
     setItems((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const toggleFavourite = (id: number) => {
+    setItems((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, isFavourite: !item.isFavourite } : item,
+      ),
+    );
+  };
+
   /**
    * Provides the jewellery state and actions to child components.
    */
   return (
     <JewelleryContext.Provider
-      value={{ items, addItem, updateItem, deleteItem }}
+      value={{ items, addItem, updateItem, deleteItem, toggleFavourite }}
     >
       {children}
     </JewelleryContext.Provider>

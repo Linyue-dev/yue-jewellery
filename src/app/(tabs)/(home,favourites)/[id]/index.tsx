@@ -5,7 +5,7 @@ import { Alert, Button, Image, StyleSheet, Text, View } from "react-native";
 
 export default function ProductionDetailScreen() {
   const { id } = useLocalSearchParams();
-  const { items, deleteItem } = useContext(JewelleryContext)!;
+  const { items, deleteItem, toggleFavourite } = useContext(JewelleryContext)!;
   const item = items.find((item) => item.id === Number(id));
 
   const handleUpdate = () => {
@@ -38,6 +38,12 @@ export default function ProductionDetailScreen() {
       <View>
         <Button title="Edit" onPress={handleUpdate} />
         <Button title="Delete" onPress={handleDelete} />
+        <Button
+          title={
+            item?.isFavourite ? "Remove from Favourites" : "Add to Favourites"
+          }
+          onPress={() => toggleFavourite(Number(id))}
+        />
       </View>
     </View>
   );
