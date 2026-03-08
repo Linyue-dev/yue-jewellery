@@ -22,6 +22,8 @@ export default function HomeLayout() {
           title: "Detail",
         }}
       />
+      {/* Edit screen */}
+      <Stack.Screen name="[id]/edit" options={{ title: "Edit" }} />
     </Stack>
   );
 }
