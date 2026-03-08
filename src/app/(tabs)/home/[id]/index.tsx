@@ -1,16 +1,29 @@
 import { JewelleryContext } from "@/src/context/JewelleryContext";
 import { router, useLocalSearchParams } from "expo-router";
 import { useContext } from "react";
-import { Button, Image, StyleSheet, Text, View } from "react-native";
+import { Alert, Button, Image, StyleSheet, Text, View } from "react-native";
 
 export default function ProductionDetailScreen() {
   const { id } = useLocalSearchParams();
-  const { items } = useContext(JewelleryContext)!;
+  const { items, deleteItem } = useContext(JewelleryContext)!;
   const item = items.find((item) => item.id === Number(id));
 
   const handleUpdate = () => {
     router.push(`/home/${id}/edit`);
   };
+  const handleDelete = () => {
+    Alert.alert("Delete Item", "Are you sure?", [
+      { text: "Cancel" },
+      {
+        text: "Confirm",
+        onPress: () => {
+          deleteItem(Number(id));
+          router.back();
+        },
+      },
+    ]);
+  };
+
   return (
     <View style={styles.container}>
       <Image source={item?.photo} style={styles.image} />
@@ -24,7 +37,7 @@ export default function ProductionDetailScreen() {
       </View>
       <View>
         <Button title="Edit" onPress={handleUpdate} />
-        <Button title="Edelete" />
+        <Button title="Delete" onPress={handleDelete} />
       </View>
     </View>
   );

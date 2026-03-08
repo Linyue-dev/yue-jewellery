@@ -11,6 +11,7 @@ type JewelleryContextType = {
   items: JewelleryItem[];
   addItem: (item: JewelleryItem) => void;
   updateItem: (updated: JewelleryItem) => void;
+  deleteItem: (id: number) => void;
 };
 
 /**
@@ -54,11 +55,17 @@ export function JewelleryProvider({ children }: { children: ReactNode }) {
     );
   };
 
+  const deleteItem = (id: number) => {
+    setItems((prev) => prev.filter((item) => item.id !== id));
+  };
+
   /**
    * Provides the jewellery state and actions to child components.
    */
   return (
-    <JewelleryContext.Provider value={{ items, addItem, updateItem }}>
+    <JewelleryContext.Provider
+      value={{ items, addItem, updateItem, deleteItem }}
+    >
       {children}
     </JewelleryContext.Provider>
   );
