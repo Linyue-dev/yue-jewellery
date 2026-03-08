@@ -8,8 +8,8 @@ import Header from "../../../components/Header";
 import ListView from "../../../components/ListView";
 import SortButton, { SortOption } from "../../../components/SortButton";
 import ViewToggle from "../../../components/ViewToggle";
+import { JewelleryContext } from "../../../context/JewelleryContext";
 import { Category } from "../../../types/jewelleryItem";
-import { JewelleryContext } from "./../../../context/JewelleryContext";
 
 /**
  * Home screen of the jewellery app.
@@ -54,9 +54,6 @@ export default function App() {
     return 0;
   });
 
-  const handleDetail = (id: number) => {
-    router.push(`/home/${id}`);
-  };
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container}>
@@ -72,7 +69,10 @@ export default function App() {
         </View>
 
         {/* Navigate to create item screen */}
-        <Button title="+" onPress={() => router.push("/(tabs)/home/create")} />
+        <Button
+          title="+"
+          onPress={() => router.push("/(tabs)/(home)/create")}
+        />
         {/* Category filter button */}
         <FilterButton
           selectedCategory={selectedCategory}
@@ -83,12 +83,12 @@ export default function App() {
           {viewMode === "card" ? (
             <CardView
               data={sortedItems}
-              onPress={(id) => router.push(`/home/${id}`)}
+              onPress={(id) => router.push(`/(home)/${id}`)}
             />
           ) : (
             <ListView
               data={sortedItems}
-              onPress={(id) => router.push(`/home/${id}`)}
+              onPress={(id) => router.push(`/(home)/${id}`)}
             />
           )}
         </View>

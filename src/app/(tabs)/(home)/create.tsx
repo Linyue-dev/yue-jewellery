@@ -9,7 +9,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { JewelleryContext } from "./../../../context/JewelleryContext";
+import { JewelleryContext } from "../../../context/JewelleryContext";
 
 /**
  * Screen used to create a new jewellery item.
@@ -86,7 +86,7 @@ export default function CreateScreen() {
       {/* Price input */}
       <TextInput placeholder="price" onChangeText={setPrice} value={price} />
       {/* Button to open image picker */}
-      <Button title="Pick Image" onPress={pickImage} />;
+      <Button title="Pick Image" onPress={pickImage} />
       {/* Preview selected image */}
       {photoUrl ? (
         <Image source={{ uri: photoUrl }} style={{ width: 100, height: 100 }} />

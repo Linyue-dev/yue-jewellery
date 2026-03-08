@@ -3,6 +3,7 @@ import { Stack } from "expo-router";
 export default function HomeLayout() {
   return (
     <Stack>
+      {/* Index screen */}
       <Stack.Screen name="index" options={{ headerShown: false }} />
 
       {/* Create screen */}
@@ -13,17 +14,17 @@ export default function HomeLayout() {
           title: "Add Item",
         }}
       />
-
-      {/* Details screen */}
-      <Stack.Screen
-        name="[id]/index"
-        options={{
-          presentation: "modal",
-          title: "Detail",
-        }}
-      />
-      {/* Edit screen */}
-      <Stack.Screen name="[id]/edit" options={{ title: "Edit" }} />
+      <Stack>
+        {/* Details screen */}
+        <Stack.Screen
+          name="[id]/index"
+          options={{
+            title: "Detail",
+          }}
+        />
+        {/* Edit screen */}
+        <Stack.Screen name="[id]/edit" options={{ title: "Edit" }} />
+      </Stack>
     </Stack>
   );
 }
