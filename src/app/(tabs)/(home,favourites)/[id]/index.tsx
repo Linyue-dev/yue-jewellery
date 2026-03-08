@@ -9,7 +9,7 @@ export default function ProductionDetailScreen() {
   const item = items.find((item) => item.id === Number(id));
 
   const handleUpdate = () => {
-    router.push(`/home/${id}/edit`);
+    router.push(`/(home)/${id}/edit`);
   };
   const handleDelete = () => {
     Alert.alert("Delete Item", "Are you sure?", [

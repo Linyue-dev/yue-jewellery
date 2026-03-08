@@ -5,7 +5,7 @@ export default function TabsLayout() {
   return (
     <Tabs screenOptions={{ headerShown: false }}>
       <Tabs.Screen
-        name="home"
+        name="(home)"
         options={{
           title: "Home",
           tabBarIcon: ({ color, size }) => (
@@ -14,7 +14,7 @@ export default function TabsLayout() {
         }}
       />
       <Tabs.Screen
-        name="favourites"
+        name="(favourites)"
         options={{
           title: "Favourites",
           tabBarIcon: ({ color, size }) => (
