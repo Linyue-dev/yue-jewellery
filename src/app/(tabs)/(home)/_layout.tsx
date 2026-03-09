@@ -14,17 +14,16 @@ export default function HomeLayout() {
           title: "Add Item",
         }}
       />
-      <Stack>
-        {/* Details screen */}
-        <Stack.Screen
-          name="[id]/index"
-          options={{
-            title: "Detail",
-          }}
-        />
-        {/* Edit screen */}
-        <Stack.Screen name="[id]/edit" options={{ title: "Edit" }} />
-      </Stack>
+
+      {/* Details screen */}
+      <Stack.Screen
+        name="[id]/index"
+        options={{
+          title: "Detail",
+        }}
+      />
+      {/* Edit screen */}
+      <Stack.Screen name="[id]/edit" options={{ title: "Edit" }} />
     </Stack>
   );
 }
