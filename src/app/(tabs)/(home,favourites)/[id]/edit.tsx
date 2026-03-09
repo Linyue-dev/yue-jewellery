@@ -2,7 +2,7 @@ import { JewelleryContext } from "@/src/context/JewelleryContext";
 import { Category } from "@/src/types/jewelleryItem";
 import { router, useLocalSearchParams } from "expo-router";
 import { useContext, useState } from "react";
-import { Button, StyleSheet, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 
 export default function EditScreen() {
   const { id } = useLocalSearchParams();
@@ -27,15 +27,72 @@ export default function EditScreen() {
     router.back();
   };
   return (
-    <View>
-      <TextInput value={title} onChangeText={setTitle} />
-      <TextInput value={category} onChangeText={setCategory} />
-      <TextInput value={description} onChangeText={setDescription} />
-      <TextInput value={price.toString()} onChangeText={setPrice} />
-      <View>
-        <Button title="Submit" onPress={handleSubmit} />
-      </View>
+    <View style={styles.container}>
+      <Text style={styles.label}>Title</Text>
+      <TextInput style={styles.input} value={title} onChangeText={setTitle} />
+      <Text style={styles.label}>Category</Text>
+      <TextInput
+        style={styles.input}
+        value={category}
+        onChangeText={setCategory}
+      />
+      <Text style={styles.label}>Description</Text>
+      <TextInput
+        style={[styles.input, styles.multiline]}
+        value={description}
+        onChangeText={setDescription}
+        multiline
+      />
+      <Text style={styles.label}>Price</Text>
+      <TextInput
+        style={styles.input}
+        value={price.toString()}
+        onChangeText={setPrice}
+        keyboardType="numeric"
+      />
+      <Pressable style={styles.button} onPress={handleSubmit}>
+        <Text style={styles.buttonText}>Save</Text>
+      </Pressable>
     </View>
   );
 }
-const styles = StyleSheet.create({});
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: "#fff",
+  },
+  label: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#a67c28",
+    marginBottom: 4,
+    marginTop: 12,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: "#ddd",
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    fontSize: 14,
+    color: "#2D2D2D",
+    backgroundColor: "#fafafa",
+  },
+  multiline: {
+    height: 80,
+    textAlignVertical: "top",
+  },
+  button: {
+    backgroundColor: "#C9A96E",
+    borderRadius: 10,
+    padding: 12,
+    alignItems: "center",
+    marginTop: 20,
+  },
+  buttonText: {
+    color: "white",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+});

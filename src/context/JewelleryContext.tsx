@@ -47,7 +47,7 @@ export function JewelleryProvider({ children }: { children: ReactNode }) {
   };
 
   /**
-   * Eidt a jewellery item.
+   * Update an existing jewellery item.
    * @param updated - edit jewellery itmes.
    */
   const updateItem = (updated: JewelleryItem) => {
@@ -55,11 +55,19 @@ export function JewelleryProvider({ children }: { children: ReactNode }) {
       prev.map((item) => (item.id === updated.id ? updated : item)),
     );
   };
-
+  /**
+   * Delete a jewellery item by its ID.
+   *
+   * @param id - The ID of the jewellery item to delete.
+   */
   const deleteItem = (id: number) => {
     setItems((prev) => prev.filter((item) => item.id !== id));
   };
-
+  /**
+   * Toggle the favourite status of a jewellery item.
+   *
+   * @param id - The ID of the jewellery item to toggle.
+   */
   const toggleFavourite = (id: number) => {
     setItems((prev) =>
       prev.map((item) =>
