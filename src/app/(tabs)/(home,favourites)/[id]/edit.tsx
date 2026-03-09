@@ -3,7 +3,13 @@ import { Category } from "@/src/types/jewelleryItem";
 import { router, useLocalSearchParams } from "expo-router";
 import { useContext, useState } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
-
+/**
+ * Screen for editing an existing jewellery item.
+ *
+ * This screen reads the item ID from the route params,
+ * finds the matching item from context, pre-fills the form,
+ * and updates the item when the user submits the form.
+ */
 export default function EditScreen() {
   const { id } = useLocalSearchParams();
   const { items, updateItem } = useContext(JewelleryContext)!;
@@ -14,6 +20,12 @@ export default function EditScreen() {
   const [description, setDescription] = useState(item?.description ?? "");
   const [price, setPrice] = useState(item?.price ?? "");
 
+  /**
+   * Handles form submission.
+   *
+   * Updates the selected jewellery item with the edited values
+   * and navigates back to the previous screen.
+   */
   const handleSubmit = () => {
     updateItem({
       id: Number(id),
@@ -28,14 +40,18 @@ export default function EditScreen() {
   };
   return (
     <View style={styles.container}>
+      {/* Title input */}
       <Text style={styles.label}>Title</Text>
       <TextInput style={styles.input} value={title} onChangeText={setTitle} />
+      {/* Category input */}
       <Text style={styles.label}>Category</Text>
       <TextInput
         style={styles.input}
         value={category}
         onChangeText={setCategory}
       />
+
+      {/* Description input */}
       <Text style={styles.label}>Description</Text>
       <TextInput
         style={[styles.input, styles.multiline]}
@@ -43,6 +59,7 @@ export default function EditScreen() {
         onChangeText={setDescription}
         multiline
       />
+      {/* Price input */}
       <Text style={styles.label}>Price</Text>
       <TextInput
         style={styles.input}
@@ -50,12 +67,16 @@ export default function EditScreen() {
         onChangeText={setPrice}
         keyboardType="numeric"
       />
+      {/* Submit button */}
       <Pressable style={styles.button} onPress={handleSubmit}>
         <Text style={styles.buttonText}>Save</Text>
       </Pressable>
     </View>
   );
 }
+/**
+ * Styles for the EditScreen component.
+ */
 const styles = StyleSheet.create({
   container: {
     flex: 1,

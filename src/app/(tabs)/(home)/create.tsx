@@ -1,11 +1,14 @@
 import { Category, JewelleryItem } from "@/src/types/jewelleryItem";
+import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
 import { useContext, useState } from "react";
 import {
-  Button,
   Image,
   ImageSourcePropType,
+  Pressable,
+  StyleSheet,
+  Text,
   TextInput,
   View,
 } from "react-native";
@@ -68,31 +71,122 @@ export default function CreateScreen() {
   };
 
   return (
-    <View>
+    <View style={styles.container}>
       {/* Title input */}
-      <TextInput placeholder="title" onChangeText={setTitle} value={title} />
-      {/* Category input */}
+      <Text style={styles.label}>Title</Text>
       <TextInput
-        placeholder="category"
+        style={styles.input}
+        placeholder="Enter title.."
+        onChangeText={setTitle}
+        value={title}
+      />
+
+      {/* Category input */}
+      <Text style={styles.label}>Category</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Enter category..."
         onChangeText={setCategory}
         value={category}
       />
+
       {/* Description input */}
+      <Text style={styles.label}>Description</Text>
       <TextInput
-        placeholder="description"
+        style={[styles.input, styles.multiline]}
+        placeholder="Enter description..."
         onChangeText={setDescription}
         value={description}
+        multiline
       />
+
       {/* Price input */}
-      <TextInput placeholder="price" onChangeText={setPrice} value={price} />
+      <Text style={styles.label}>Price</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Enter price..."
+        onChangeText={setPrice}
+        value={price}
+        keyboardType="numeric"
+      />
       {/* Button to open image picker */}
-      <Button title="Pick Image" onPress={pickImage} />
+      <Pressable style={styles.imageButton} onPress={pickImage}>
+        <Ionicons name="image-outline" size={18} color="#a67c28" />
+        <Text style={styles.imageButtonText}>Pick Image</Text>
+      </Pressable>
       {/* Preview selected image */}
       {photoUrl ? (
         <Image source={{ uri: photoUrl }} style={{ width: 100, height: 100 }} />
       ) : null}
+
       {/* Submit button */}
-      <Button title="Submit" onPress={handleSubmit} />
+      <Pressable style={styles.button} onPress={handleSubmit}>
+        <Text style={styles.buttonText}>Save</Text>
+      </Pressable>
     </View>
   );
 }
+/**
+ * Styles for the CreateScreen component.
+ */
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: "#fff",
+  },
+  label: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#a67c28",
+    marginBottom: 4,
+    marginTop: 12,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: "#ddd",
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    fontSize: 14,
+    color: "#2D2D2D",
+    backgroundColor: "#fafafa",
+  },
+  multiline: {
+    height: 80,
+    textAlignVertical: "top",
+  },
+  button: {
+    backgroundColor: "#C9A96E",
+    borderRadius: 10,
+    padding: 12,
+    alignItems: "center",
+    marginTop: 20,
+  },
+  buttonText: {
+    color: "white",
+    fontSize: 16,
+    fontWeight: "600",
+  },
+  imageButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#C9A96E",
+    borderRadius: 10,
+    padding: 10,
+    marginTop: 12,
+    gap: 8,
+  },
+  imageButtonText: {
+    color: "#a67c28",
+    fontSize: 14,
+    fontWeight: "500",
+  },
+  preview: {
+    width: 100,
+    height: 100,
+    borderRadius: 10,
+    marginTop: 8,
+  },
+});
