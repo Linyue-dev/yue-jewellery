@@ -1,40 +1,67 @@
-import { View ,Text, StyleSheet} from "react-native";
+import { router } from "expo-router";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+interface HeaderProps {
+  onPressCreate?: () => void;
+}
 
-/**
- * Displays Header.
- */
-export default function Header(){
-    return(
-        <View style={styles.container}>
-          <View style={styles.logo}>
-            <Text style={styles.logoText} >Yue</Text>
-          </View>            
-            <Text style={styles.title}>Jewellery</Text>
-        </View>
-    )
+export default function Header({ onPressCreate }: HeaderProps) {
+  return (
+    <View style={styles.container}>
+      <View style={styles.left}>
+        <Image
+          source={require("../../assets/images/logo.jpg")}
+          style={styles.logo}
+        />
+        <Text style={styles.title}>Yue Jewellery</Text>
+      </View>
+      <Pressable style={styles.addButton} onPress={onPressCreate}>
+        <Text
+          onPress={() => router.push("/(tabs)/(home)/create")}
+          style={styles.addButtonText}
+        >
+          +
+        </Text>
+      </Pressable>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom:10
+    alignItems: "center",
+    justifyContent: "space-between",
+    paddingHorizontal: 18,
+    paddingVertical: 12,
+    backgroundColor: "#C9A96E",
   },
-  logo:{
-    backgroundColor: "#f5c542",
-    borderRadius:10,
-    padding:10,
-    fontSize:30,
-    marginRight:10,    
-  },
-  logoText:{
-    fontSize:20,
-    fontWeight: "800",
-    color: "white",    
+  logo: {
+    width: 44,
+    height: 44,
+    borderRadius: 10,
+    marginRight: 10,
   },
   title: {
-    fontSize:24,
-    fontWeight:"500"
-  }
+    fontSize: 24,
+    fontWeight: "600",
+    color: "#2D2D2D",
+    letterSpacing: 1,
+  },
+  addButton: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: "#C9A96E",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  addButtonText: {
+    fontSize: 24,
+    color: "white",
+    fontWeight: "300",
+  },
+  left: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
 });
