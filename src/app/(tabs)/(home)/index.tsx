@@ -1,6 +1,7 @@
+import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useContext, useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, TextInput, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import CardView from "../../../components/CardView";
 import FilterButton from "../../../components/FilterButton";
@@ -62,24 +63,21 @@ export default function App() {
         {/* Toolbar for view toggle and sorting */}
         <View style={styles.toolbar}>
           <ViewToggle viewMode={viewMode} onToggle={setViewMode} />
+          {/* Search bar in middle */}
+          <View style={styles.searchBar}>
+            <Ionicons name="search" size={14} color="#aaa" />
+            <TextInput
+              placeholder="Search..."
+              placeholderTextColor="#aaa"
+              editable={false}
+              style={styles.searchInput}
+            />
+          </View>
           <SortButton
             selectedSort={selectedSort}
             onSelectSort={setSelectedSort}
           />
         </View>
-
-        {/* Navigate to create item screen */}
-        {/* <Button
-          title="+"
-          onPress={() => router.push("/(tabs)/(home)/create")}
-        /> */}
-
-        {/* <Pressable
-          style={styles.addButton}
-          onPress={() => router.push("/(tabs)/(home)/create")}
-        >
-          <Text style={styles.addButtonText}>+</Text>
-        </Pressable> */}
         {/* Category filter button */}
         <FilterButton
           selectedCategory={selectedCategory}
@@ -116,6 +114,22 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 18,
     zIndex: 10,
-    marginBottom: 8,
+    marginVertical: 10,
+  },
+  searchBar: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#f5f5f5",
+    borderRadius: 20,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    marginHorizontal: 8,
+    height: 34,
+  },
+  searchInput: {
+    flex: 1,
+    fontSize: 12,
+    color: "#333",
   },
 });

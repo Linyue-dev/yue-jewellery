@@ -30,6 +30,5 @@ export default function ListView(props: ListViewProps) {
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 12,
-    flex: 1,
   },
 });
