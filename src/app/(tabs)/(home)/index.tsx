@@ -1,6 +1,6 @@
 import { router } from "expo-router";
 import { useContext, useState } from "react";
-import { Button, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import CardView from "../../../components/CardView";
 import FilterButton from "../../../components/FilterButton";
@@ -69,10 +69,17 @@ export default function App() {
         </View>
 
         {/* Navigate to create item screen */}
-        <Button
+        {/* <Button
           title="+"
           onPress={() => router.push("/(tabs)/(home)/create")}
-        />
+        /> */}
+
+        {/* <Pressable
+          style={styles.addButton}
+          onPress={() => router.push("/(tabs)/(home)/create")}
+        >
+          <Text style={styles.addButtonText}>+</Text>
+        </Pressable> */}
         {/* Category filter button */}
         <FilterButton
           selectedCategory={selectedCategory}
