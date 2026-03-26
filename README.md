@@ -161,3 +161,34 @@ Preset price ranges:
 
 - List View (compact rows)
 - Grid View (2-column cards)
+
+## Data Architecture Plan
+
+### SQLite Schema
+
+The app uses two tables:
+
+- **`jewellery_items`**: Persists all jewellery CRUD data locally, replacing the previous in-memory state.
+- **`exchange_rate_cache`**: Caches API exchange rate data to avoid repeated network calls. Each row represents one currency pair (e.g. CAD → CNY). Cache expires after 24 hours.
+
+\```sql
+CREATE TABLE IF NOT EXISTS jewellery_items (
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+name TEXT NOT NULL,
+category TEXT NOT NULL,
+description TEXT,
+price REAL NOT NULL,
+material TEXT,
+image_uri TEXT,
+is_favourite INTEGER DEFAULT 0,
+created_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS exchange_rate_cache (
+id INTEGER PRIMARY KEY,
+from_currency TEXT NOT NULL, -- base currency, e.g 'CAD'
+to_currency TEXT NOT NULL, -- target currency, e.g 'CNY', 'USD'
+rate REAL NOT NULL,
+cached_at INTEGER NOT NULL -- Unix timestamp, expires after 24 hours
+);
+\```
