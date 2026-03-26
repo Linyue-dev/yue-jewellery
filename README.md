@@ -187,8 +187,19 @@ created_at INTEGER NOT NULL
 CREATE TABLE IF NOT EXISTS exchange_rate_cache (
 id INTEGER PRIMARY KEY,
 from_currency TEXT NOT NULL, -- base currency, e.g 'CAD'
-to_currency TEXT NOT NULL, -- target currency, e.g 'CNY', 'USD'
+to_currency TEXT NOT NULL, -- target currency, e.g 'CNY', 'USD', 'EUR'
 rate REAL NOT NULL,
 cached_at INTEGER NOT NULL -- Unix timestamp, expires after 24 hours
 );
 \```
+
+### API Integration Plan
+
+|                       | Details                                                                                                        |
+| --------------------- | -------------------------------------------------------------------------------------------------------------- |
+| **API endpoint**      | `https://api.exchangerate-api.com/v4/latest/CAD`                                                               |
+| **Data fetched**      | Exchange rates from CAD to CNY, USD, and EUR                                                                   |
+| **Cache strategy**    | Cache for 24 hours, re-fetch if `cached_at` is older than 24 hours                                             |
+| **Update logic**      | On opening the Rates tab, check `cached_at` in SQLite. If stale or empty, fetch from API and update all 3 rows |
+| **Offline behavior**  | If fetch fails, display last cached rates with a "Last updated: X hours ago" message                           |
+| **User-created data** | Full CRUD on `jewellery_items` (create, edit, delete, favourite)                                               |
