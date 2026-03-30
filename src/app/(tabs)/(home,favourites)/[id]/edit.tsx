@@ -1,4 +1,4 @@
-import { JewelleryContext } from "@/src/context/JewelleryContext";
+import { JewelleryContext } from "@/src/state/JewelleryContext";
 import { Category } from "@/src/types/jewelleryItem";
 import { router, useLocalSearchParams } from "expo-router";
 import { useContext, useState } from "react";

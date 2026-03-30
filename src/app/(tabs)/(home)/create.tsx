@@ -12,7 +12,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { JewelleryContext } from "../../../context/JewelleryContext";
+import { JewelleryContext } from "../../../state/JewelleryContext";
 
 /**
  * Screen used to create a new jewellery item.

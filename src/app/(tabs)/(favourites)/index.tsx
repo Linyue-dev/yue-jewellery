@@ -9,7 +9,7 @@ import Header from "../../../components/Header";
 import ListView from "../../../components/ListView";
 import SortButton, { SortOption } from "../../../components/SortButton";
 import ViewToggle from "../../../components/ViewToggle";
-import { JewelleryContext } from "../../../context/JewelleryContext";
+import { JewelleryContext } from "../../../state/JewelleryContext";
 import { Category } from "../../../types/jewelleryItem";
 
 /**

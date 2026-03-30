@@ -2,8 +2,8 @@ import { useDrizzleStudio } from "expo-drizzle-studio-plugin";
 import { Stack } from "expo-router";
 import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import React from "react";
-import { JewelleryProvider } from "../context/JewelleryContext";
 import { initDb } from "../db/init";
+import { JewelleryProvider } from "../state/JewelleryContext";
 
 function Container() {
   const db = useSQLiteContext();

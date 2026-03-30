@@ -1,4 +1,4 @@
-import { JewelleryContext } from "@/src/context/JewelleryContext";
+import { JewelleryContext } from "@/src/state/JewelleryContext";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import { useContext } from "react";
