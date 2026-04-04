@@ -1,6 +1,6 @@
 export interface ExchangeRateData {
   base: "CAD";
-  date: "2026-04-03";
+  date: string;
   rates: {
     CNY: number;
     USD: number;
