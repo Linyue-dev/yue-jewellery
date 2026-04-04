@@ -1,4 +1,5 @@
 import { SQLiteDatabase } from "expo-sqlite";
+import { ExchangeRateData } from "../services/api";
 import { JewelleryItem } from "../types/jewelleryItem";
 
 /**
@@ -115,4 +116,60 @@ export async function toggleFavourite(
     value ? 1 : 0,
     id,
   ]);
+}
+// TTL = Time To Live (how long cached data remains valid before needing refresh)
+// Exchange Rates update one per day, so 24 hours is a reasonable cache duration
+const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
+
+/**
+ * Retrieves cached exchange rates from exchange_rate_cache table.
+ * @param db - The SQLite database instance.
+ * @returns Cached exchange rate data, or null if cache is missing or expired.
+ */
+export async function getCachedData(
+  db: SQLiteDatabase,
+): Promise<ExchangeRateData | null> {
+  const rows = await db.getAllAsync<{
+    to_currency: string;
+    rate: number;
+    cached_at: number;
+  }>("SELECT * FROM exchange_rate_cache");
+
+  if (rows.length === 0) return null;
+
+  const age = Date.now() - rows[0].cached_at;
+  if (age > CACHE_TTL_MS) return null;
+
+  const result: ExchangeRateData = {
+    base: "CAD",
+    date: new Date().toISOString().split("T")[0],
+    rates: { CNY: 0, USD: 0, EUR: 0 },
+  };
+
+  for (const row of rows) {
+    if (row.to_currency in result.rates) {
+      result.rates[row.to_currency as keyof typeof result.rates] = row.rate;
+    }
+  }
+  return result;
+}
+
+/**
+ * Save fresh exchange rates to the exchange_rate_cache table
+ * @param db - The SQLite database instance.
+ * @param data - The exchange rate data to cache.
+ */
+export async function cacheData(
+  db: SQLiteDatabase,
+  data: ExchangeRateData,
+): Promise<void> {
+  // INSERT OR REPLACE into cache table
+  // Include all data fields + Date.now() as cached_at
+  const now = Date.now();
+  for (const [currency, rate] of Object.entries(data.rates)) {
+    await db.runAsync(
+      "INSERT OR REPLACE INTO exchange_rate_cache (from_currency, to_currency, rate, cached_at) VALUES (?, ?, ?, ?)",
+      [data.base, currency, rate, now],
+    );
+  }
 }
