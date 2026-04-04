@@ -8,6 +8,11 @@ export interface ExchangeRateData {
   };
 }
 
+/**
+ * Fetch the latest CAD exchange rates from the API.
+ * @returns xchange rate data including CAD to CNY, USD, and EUR.
+ */
+
 export async function fetchExchangeRates(): Promise<ExchangeRateData> {
   const response = await fetch(
     "https://api.exchangerate-api.com/v4/latest/CAD",

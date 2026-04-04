@@ -11,25 +11,21 @@ import { JewelleryItem } from "../types/jewelleryItem";
 import { initialState, jewelleryReducer } from "./reducer";
 /**
  * Defines the shape of the Jewellery context.
- *
- * @property items - Array containing all jewellery items.
- * @property addItem - Function used to add a new jewellery item to the list.
+ * Provides jewellery items state and CRUD operations to child components.
  */
+
 type JewelleryContextType = {
   items: JewelleryItem[];
   isLoading: boolean;
   error: string | null;
-  addItem: (item: JewelleryItem) => void;
-  updateItem: (updated: JewelleryItem) => void;
-  deleteItem: (id: number) => void;
-  toggleFavourite: (id: number) => void;
+  addItem: (item: Omit<JewelleryItem, "id">) => Promise<void>;
+  updateItem: (updated: JewelleryItem) => Promise<void>;
+  deleteItem: (id: number) => Promise<void>;
+  toggleFavourite: (id: number) => Promise<void>;
 };
 
 /**
  * React Context used to share jewellery data across components.
- *
- * The default value is `null` because the context should only be used
- * inside a `JewelleryProvider`.
  */
 export const JewelleryContext = createContext<JewelleryContextType | null>(
   null,
