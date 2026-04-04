@@ -5,9 +5,7 @@ import {
   useContext,
   useEffect,
   useReducer,
-  useState,
 } from "react";
-import jewelleryData from "../data/jewellery";
 import * as Repository from "../db/repository";
 import { JewelleryItem } from "../types/jewelleryItem";
 import { initialState, jewelleryReducer } from "./reducer";
@@ -48,7 +46,6 @@ export function JewelleryProvider({ children }: { children: ReactNode }) {
    * State that stores the list of jewellery items.
    * Initialized with `jewelleryData`.
    */
-  const [items, setItems] = useState(jewelleryData);
 
   const db = useSQLiteContext();
   const [state, dispatch] = useReducer(jewelleryReducer, initialState);
