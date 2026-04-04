@@ -7,19 +7,19 @@ type ApiAction =
   | { type: "fetchError"; payload: string };
 
 // 2. Define state shape (data, loading, error)
-interface ApiState {
+export interface ApiState {
   data: ExchangeRateData | null;
   loading: boolean;
   error: string | null;
 }
 
-const initialApiState: ApiState = {
+export const initialApiState: ApiState = {
   data: null,
   loading: false,
   error: null,
 };
 // 3. Implement reducer
-function apiReducer(state: ApiState, action: ApiAction): ApiState {
+export function apiReducer(state: ApiState, action: ApiAction): ApiState {
   // switch (action.type)
   switch (action.type) {
     // fetchStart: set loading true, clear error
