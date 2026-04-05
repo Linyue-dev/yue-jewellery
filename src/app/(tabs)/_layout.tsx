@@ -22,6 +22,19 @@ export default function TabsLayout() {
           ),
         }}
       />
+      <Tabs.Screen
+        name="(rates)"
+        options={{
+          title: "Rates",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons
+              name="swap-horizontal-outline"
+              size={size}
+              color={color}
+            />
+          ),
+        }}
+      />
     </Tabs>
   );
 }

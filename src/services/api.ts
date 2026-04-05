@@ -25,7 +25,7 @@ export async function fetchExchangeRates(): Promise<ExchangeRateData> {
 
   // Map only the fields we need
   return {
-    base: data.base_code,
+    base: data.base,
     date: data.date,
     rates: {
       CNY: data.rates.CNY,

@@ -34,6 +34,7 @@ export function apiReducer(state: ApiState, action: ApiAction): ApiState {
     case "fetchSuccess":
       return {
         ...state,
+        data: action.payload,
         loading: false,
         error: null,
       };
