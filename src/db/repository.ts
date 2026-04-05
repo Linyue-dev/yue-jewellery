@@ -122,7 +122,7 @@ export async function toggleFavourite(
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
 
 /**
- * Retrieves cached exchange rates from exchange_rate_cache table.
+ * Retrieves cached exchange rates from  exchange_rate_cache table.
  * @param db - The SQLite database instance.
  * @returns Cached exchange rate data, or null if cache is missing or expired.
  */

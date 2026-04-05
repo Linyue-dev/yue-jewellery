@@ -4,15 +4,18 @@ import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import React from "react";
 import { initDb } from "../db/init";
 import { JewelleryProvider } from "../state/JewelleryContext";
+import { ApiProvider } from "../state/apiContext";
 
 function Container() {
   const db = useSQLiteContext();
   useDrizzleStudio(db);
   return (
     <JewelleryProvider>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      </Stack>
+      <ApiProvider>
+        <Stack>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        </Stack>
+      </ApiProvider>
     </JewelleryProvider>
   );
 }
