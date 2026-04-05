@@ -27,6 +27,8 @@ export default function App() {
       <Text style={{ color: "black" }}>CNY: {data?.rates.CNY}</Text>
       <Text style={{ color: "black" }}>USD: {data?.rates.USD}</Text>
       <Text style={{ color: "black" }}>EUR: {data?.rates.EUR}</Text>
+      <Text style={{ color: "black" }}>USD: {data?.rates.AUD}</Text>
+      <Text style={{ color: "black" }}>EUR: {data?.rates.JPY}</Text>
     </SafeAreaView>
   );
 }

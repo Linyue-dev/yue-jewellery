@@ -50,7 +50,6 @@ export function ApiProvider({ children }: { children: ReactNode }) {
     try {
       // 1. Check cache first: getCachedData(db, key)
       const cachedData = await Repository.getCachedData(db);
-      console.log("cachedData:", cachedData);
 
       // 2. If cache hit, dispatch fetchSuccess with cached data, return
       if (cachedData) {
@@ -61,7 +60,6 @@ export function ApiProvider({ children }: { children: ReactNode }) {
       // 3. Cache miss/expired: call API fetch function
       const freshData = await fetchExchangeRates();
       console.log("✗ Cache miss. Fetching from API...");
-      console.log("freshData:", JSON.stringify(freshData));
 
       // 4. Save fresh data to cache: cacheData(db, fresh)
       await Repository.cacheData(db, freshData);
@@ -69,7 +67,6 @@ export function ApiProvider({ children }: { children: ReactNode }) {
       // 5. Dispatch fetchSuccess with fresh data
       dispatch({ type: "fetchSuccess", payload: freshData });
     } catch (e) {
-      console.log("ERROR:", e);
       // Extract error message
       const message = e instanceof Error ? e.message : "Failed to fetch rates";
       // Dispatch fetchError with message

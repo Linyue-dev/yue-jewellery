@@ -5,6 +5,8 @@ export interface ExchangeRateData {
     CNY: number;
     USD: number;
     EUR: number;
+    AUD: number;
+    JPY: number;
   };
 }
 
@@ -31,6 +33,8 @@ export async function fetchExchangeRates(): Promise<ExchangeRateData> {
       CNY: data.rates.CNY,
       USD: data.rates.USD,
       EUR: data.rates.EUR,
+      AUD: data.rates.AUD,
+      JPY: data.rates.JPY,
     },
   };
 }
