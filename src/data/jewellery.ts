@@ -1,4 +1,4 @@
-import { JewelleryItem, Category } from "../types/jewelleryItem";
+import { Category, JewelleryItem } from "../types/jewelleryItem";
 
 const jewelleryData: JewelleryItem[] = [
   {
@@ -8,7 +8,8 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Hand-carved magpie and plum blossom motif on solid s990 silver, symbolizing joy and good fortune in Chinese tradition.",
     price: 89,
-    photo: require("./../../assets/images/ring1.jpg"),
+    photo:
+      "https://i.etsystatic.com/31391916/r/il/1dcdf3/3534115570/il_1588xN.3534115570_c9fd.jpg",
     isFavourite: false,
   },
   {
@@ -18,7 +19,8 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Intricately crafted peony flower with dangling tassel detail, inspired by Tang dynasty floral artistry.",
     price: 75,
-    photo: require("./../../assets/images/ring2.jpg"),
+    photo:
+      "https://i.etsystatic.com/31391916/r/il/1ab168/5817744213/il_1588xN.5817744213_tpa1.jpg",
     isFavourite: false,
   },
   {
@@ -28,7 +30,8 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Traditional double happiness symbol pendant in polished s925 silver, a timeless blessing for love and harmony.",
     price: 68,
-    photo: require("./../../assets/images/necklace1.jpg"),
+    photo:
+      "https://i.etsystatic.com/31391916/r/il/bb140d/4412029263/il_1588xN.4412029263_ao1j.jpg",
     isFavourite: false,
   },
   {
@@ -39,7 +42,8 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Gold-gilded butterfly pendant with hand-painted cloisonné enamel in vibrant colours, blending Qing dynasty craft with modern elegance.",
     price: 120,
-    photo: require("./../../assets/images/necklace2.jpg"),
+    photo:
+      "https://i.etsystatic.com/31391916/r/il/42601f/7883205230/il_1588xN.7883205230_7a8f.jpg",
     isFavourite: false,
   },
   {
@@ -49,7 +53,8 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Minimalist 4mm sterling silver beads strung on elastic cord, smooth and comfortable for everyday wear.",
     price: 45,
-    photo: require("./../../assets/images/bracelet1.jpg"),
+    photo:
+      "https://i.etsystatic.com/31391916/r/il/db0eef/3987888211/il_1588xN.3987888211_nkap.jpg",
     isFavourite: false,
   },
   {
@@ -59,7 +64,8 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Natural south red agate beads paired with silver accents, believed to bring warmth, vitality, and protection in Chinese folklore.",
     price: 98,
-    photo: require("./../../assets/images/bracelet2.jpg"),
+    photo:
+      "https://i.etsystatic.com/31391916/r/il/4d96b2/4817468003/il_1588xN.4817468003_9cq9.jpg",
     isFavourite: false,
   },
   {
@@ -69,7 +75,8 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Delicate lotus pod design with tiny jingling bells, representing purity and new beginnings in Buddhist symbolism.",
     price: 56,
-    photo: require("./../../assets/images/earring1.jpg"),
+    photo:
+      "https://i.etsystatic.com/31391916/r/il/a8a760/3319283588/il_1588xN.3319283588_nxvt.jpg",
     isFavourite: false,
   },
   {
@@ -79,7 +86,8 @@ const jewelleryData: JewelleryItem[] = [
     description:
       "Natural freshwater pearls set in minimalist s925 silver studs, elegant and versatile for any occasion.",
     price: 38,
-    photo: require("./../../assets/images/earring2.jpg"),
+    photo:
+      "https://i.etsystatic.com/31391916/r/il/c886ec/3259925094/il_1588xN.3259925094_fnwc.jpg",
     isFavourite: false,
   },
 ];
