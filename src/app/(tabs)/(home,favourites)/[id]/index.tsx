@@ -29,7 +29,7 @@ export default function ProductionDetailScreen() {
     <View style={styles.container}>
       {/* Image + heart icon */}
       <View>
-        <Image source={item?.photo} style={styles.image} />
+        <Image source={{ uri: item?.photo }} style={styles.image} />
         <Ionicons
           name={item?.isFavourite ? "heart" : "heart-outline"}
           size={28}
