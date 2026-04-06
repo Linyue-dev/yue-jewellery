@@ -18,7 +18,7 @@ export default function ItemCard(props: ItemCardProps) {
   return (
     <Pressable onPress={props.onPress} style={{ flex: 1 }}>
       <View style={styles.card}>
-        <Image source={item.photo} style={styles.image} />
+        <Image source={{ uri: item.photo }} style={styles.image} />
         <View style={styles.info}>
           <View style={styles.categoryItem}>
             <Text style={styles.categoryText}>{item.category}</Text>
