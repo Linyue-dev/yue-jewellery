@@ -143,7 +143,7 @@ export async function getCachedData(
   const result: ExchangeRateData = {
     base: "CAD",
     date: new Date().toISOString().split("T")[0],
-    rates: { CNY: 0, USD: 0, EUR: 0, AUD: 0, JPY: 0 },
+    rates: { CNY: 0, USD: 0, EUR: 0, GBP: 0, AUD: 0, JPY: 0, KRW: 0 },
   };
 
   for (const row of rows) {
