@@ -23,7 +23,8 @@ export default function App() {
   if (loading) {
     return (
       <SafeAreaView style={styles.stataInfo}>
-        <ActivityIndicator size="large" />
+        <ActivityIndicator size="large" color="#C9A96E" />
+        <Text style={styles.loadingText}>Loading...</Text>
       </SafeAreaView>
     );
   }
@@ -126,6 +127,12 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
+  },
+
+  loadingText: {
+    marginTop: 12,
+    color: "#C9A96E",
+    fontSize: 14,
   },
   // Error state
   errorText: {

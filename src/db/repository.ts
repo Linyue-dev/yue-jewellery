@@ -30,6 +30,7 @@ export function isClosedResourceSqliteError(error: unknown) {
 export async function getAllItems(
   db: SQLiteDatabase,
 ): Promise<JewelleryItem[]> {
+  await new Promise((resolve) => setTimeout(resolve, 1000)); // Demo delay
   return await db.getAllAsync("SELECT * FROM jewellery_items");
 }
 
