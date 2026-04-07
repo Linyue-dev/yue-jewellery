@@ -50,6 +50,7 @@ export function ApiProvider({ children }: { children: ReactNode }) {
     try {
       // 1. Check cache first: getCachedData(db, key)
       const cachedData = await Repository.getCachedData(db);
+      await new Promise((resolve) => setTimeout(resolve, 1000)); // Demo delay
 
       // 2. If cache hit, dispatch fetchSuccess with cached data, return
       if (cachedData) {
