@@ -2,17 +2,16 @@ import { Category, JewelleryItem } from "@/src/types/jewelleryItem";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { router } from "expo-router";
-import { useContext, useState } from "react";
+import { useState } from "react";
 import {
   Image,
-  ImageSourcePropType,
   Pressable,
   StyleSheet,
   Text,
   TextInput,
-  View,
+  View
 } from "react-native";
-import { JewelleryContext } from "../../../state/JewelleryContext";
+import { useJewellery } from "../../../state/JewelleryContext";
 
 /**
  * Screen used to create a new jewellery item.
@@ -24,7 +23,7 @@ import { JewelleryContext } from "../../../state/JewelleryContext";
  */
 export default function CreateScreen() {
   /** Access the addItem function from the Jewellery context */
-  const { addItem } = useContext(JewelleryContext)!;
+  const { addItem } = useJewellery();
 
   /**
    * Opens the device image library and lets the user pick an image.
@@ -53,16 +52,12 @@ export default function CreateScreen() {
    * After adding the item, the screen navigates back to the previous page.
    */
   const handleSubmit = () => {
-    const newItem: JewelleryItem = {
-      id: Date.now(),
+    const newItem: Omit<JewelleryItem, "id"> = {
       title,
       category: category as Category,
       price: Number(price),
       description,
-      /** Use selected image or fallback to a default image */
-      photo: photoUrl
-        ? ({ uri: photoUrl } as ImageSourcePropType)
-        : require("./../../../../assets/images/bracelet3.jpg"),
+      photo: photoUrl || "",
       isFavourite: false,
     };
 
@@ -109,11 +104,24 @@ export default function CreateScreen() {
         value={price}
         keyboardType="numeric"
       />
+
+      {/* Image URL input */}
+      <Text style={styles.label}>Image URL</Text>
+      <TextInput
+        style={styles.input}
+        placeholder="Enter image URL..."
+        onChangeText={setPhotoUrl}
+        value={photoUrl}
+      />
+      
+      <Text style={{ textAlign: 'center', color: '#999', marginVertical: 8 }}>— or —</Text>
+      
       {/* Button to open image picker */}
       <Pressable style={styles.imageButton} onPress={pickImage}>
         <Ionicons name="image-outline" size={18} color="#a67c28" />
         <Text style={styles.imageButtonText}>Pick Image</Text>
       </Pressable>
+
       {/* Preview selected image */}
       {photoUrl ? (
         <Image source={{ uri: photoUrl }} style={{ width: 100, height: 100 }} />
