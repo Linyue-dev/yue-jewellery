@@ -1,3 +1,4 @@
+import NetInfo from '@react-native-community/netinfo';
 import { useSQLiteContext } from "expo-sqlite";
 import {
   createContext,
@@ -9,7 +10,6 @@ import {
 import * as Repository from "../db/repository";
 import { ExchangeRateData, fetchExchangeRates } from "../services/api";
 import { apiReducer, initialApiState } from "./apiReducer";
-
 /**
  * Defines the shape of the API context.
  * Provides exchange rate data and refresh functionality to child components.
@@ -52,10 +52,18 @@ export function ApiProvider({ children }: { children: ReactNode }) {
       const cachedData = await Repository.getCachedData(db);
       await new Promise((resolve) => setTimeout(resolve, 1000)); // Demo delay
 
+      // Check internet status 
+      const netState = await NetInfo.fetch();
+      const isOffline = !netState.isConnected;
+      
       // 2. If cache hit, dispatch fetchSuccess with cached data, return
       if (cachedData) {
         dispatch({ type: "fetchSuccess", payload: cachedData });
         console.log("✓ Cache hit! Using cached rates.");
+          if (isOffline) {
+          dispatch({ type: "fetchError", payload: "Offline - showing cached data" });
+          console.log("⚠️ Offline - using cached data");
+        }
         return;
       }
       // 3. Cache miss/expired: call API fetch function
@@ -68,9 +76,8 @@ export function ApiProvider({ children }: { children: ReactNode }) {
       // 5. Dispatch fetchSuccess with fresh data
       dispatch({ type: "fetchSuccess", payload: freshData });
     } catch (e) {
-      // Extract error message
+      console.log('fetch error:', e);
       const message = e instanceof Error ? e.message : "Failed to fetch rates";
-      // Dispatch fetchError with message
       dispatch({ type: "fetchError", payload: message });
     }
   }
