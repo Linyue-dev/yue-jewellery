@@ -29,16 +29,24 @@ export default function App() {
     );
   }
 
-  if (error) {
+  if (error && !data) {
     return (
       <SafeAreaView style={styles.stataInfo}>
         <Text style={styles.errorText}>⚠️ {error}</Text>
+        <Pressable style={styles.refreshButton} onPress={refreshData}>
+          <Text style={styles.refreshText}>Try again</Text>
+        </Pressable>
       </SafeAreaView>
     );
   }
 
   return (
     <SafeAreaView style={styles.container}>
+       {error && data && (
+      <View style={styles.offlineBanner}>
+        <Text style={styles.offlineText}>⚠️ {error}</Text>
+      </View>
+    )}
       <Text style={styles.header}>Current Exchange Rates (Base: CAD)</Text>
       {CURRENCY_LIST.map((item) => (
         <View style={styles.rateRow} key={item.currencyCode}>
@@ -140,5 +148,16 @@ const styles = StyleSheet.create({
     fontSize: 16,
     textAlign: "center",
     marginBottom: 12,
+  },
+  offlineBanner: {
+  backgroundColor: "#FFF3CD",
+  padding: 10,
+  borderRadius: 8,
+  marginBottom: 12,
+  },
+  offlineText: {
+    color: "#856404",
+    fontSize: 13,
+    textAlign: "center",
   },
 });
