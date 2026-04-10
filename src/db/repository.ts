@@ -1,6 +1,6 @@
 import { SQLiteDatabase } from "expo-sqlite";
 import { ExchangeRateData } from "../services/api";
-import { JewelleryItem } from "../types/jewelleryItem";
+import { Category, JewelleryItem } from "../types/jewelleryItem";
 
 /**
  * Detects SQLite errors caused by Fast Refresh lifecycle races.
@@ -31,7 +31,25 @@ export async function getAllItems(
   db: SQLiteDatabase,
 ): Promise<JewelleryItem[]> {
   await new Promise((resolve) => setTimeout(resolve, 1000)); // Demo delay
-  return await db.getAllAsync("SELECT * FROM jewellery_items");
+  const rows = await db.getAllAsync<{
+    id: number;
+    title: string;
+    category: string;
+    description: string;
+    price: number;
+    photo: string;
+    is_favourite: number;
+  }>("SELECT * FROM jewellery_items");
+
+  return rows.map((row) => ({
+    id: row.id,
+    title: row.title,
+    category: row.category as Category,
+    description: row.description,
+    price: row.price,
+    photo: row.photo,
+    isFavourite: row.is_favourite === 1,  // ← 0/1 transfer to boolean
+  }));
 }
 
 /**
