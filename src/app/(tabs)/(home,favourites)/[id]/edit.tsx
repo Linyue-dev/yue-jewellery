@@ -1,8 +1,10 @@
-import { JewelleryContext } from "@/src/state/JewelleryContext";
+import { useJewellery } from "@/src/state/JewelleryContext";
 import { Category } from "@/src/types/jewelleryItem";
+import { Ionicons } from "@expo/vector-icons";
+import * as ImagePicker from "expo-image-picker";
 import { router, useLocalSearchParams } from "expo-router";
-import { useContext, useState } from "react";
-import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { useState } from "react";
+import { Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 /**
  * Screen for editing an existing jewellery item.
  *
@@ -12,14 +14,25 @@ import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
  */
 export default function EditScreen() {
   const { id } = useLocalSearchParams();
-  const { items, updateItem } = useContext(JewelleryContext)!;
+  const { items, updateItem } = useJewellery();
   const item = items.find((item) => item.id === Number(id));
 
   const [title, setTitle] = useState(item?.title ?? "");
   const [category, setCategory] = useState(item?.category ?? "");
   const [description, setDescription] = useState(item?.description ?? "");
   const [price, setPrice] = useState(item?.price ?? "");
+  const [photoUrl, setPhotoUrl] = useState(item?.photo ?? "");
 
+   const pickImage = async () => {
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      allowsEditing: true,
+      quality: 1,
+    });
+    if (!result.canceled) {
+      setPhotoUrl(result.assets[0].uri);
+    }
+  };
   /**
    * Handles form submission.
    *
@@ -33,7 +46,7 @@ export default function EditScreen() {
       category: category as Category,
       price: Number(price),
       description,
-      photo: item!.photo,
+      photo: photoUrl,
       isFavourite: item?.isFavourite ?? false,
     });
     router.back();
@@ -67,6 +80,21 @@ export default function EditScreen() {
         onChangeText={setPrice}
         keyboardType="numeric"
       />
+
+      <Text style={styles.label}>Image URL</Text>
+      <TextInput style={styles.input} value={photoUrl} onChangeText={setPhotoUrl} placeholder="Enter image URL..." />
+
+      <Text style={{ textAlign: 'center', color: '#999', marginVertical: 8 }}>— or —</Text>
+
+      <Pressable style={styles.imageButton} onPress={pickImage}>
+        <Ionicons name="image-outline" size={18} color="#a67c28" />
+        <Text style={styles.imageButtonText}>Pick from Gallery</Text>
+      </Pressable>
+
+      {photoUrl ? (
+        <Image source={{ uri: photoUrl }} style={styles.preview} />
+      ) : null}
+      
       {/* Submit button */}
       <Pressable style={styles.button} onPress={handleSubmit}>
         <Text style={styles.buttonText}>Save</Text>
@@ -115,5 +143,26 @@ const styles = StyleSheet.create({
     color: "white",
     fontSize: 16,
     fontWeight: "600",
+  },
+  imageButton: {
+  flexDirection: "row",
+  alignItems: "center",
+  borderWidth: 1,
+  borderColor: "#C9A96E",
+  borderRadius: 10,
+  padding: 10,
+  marginTop: 12,
+  gap: 8,
+  },
+  imageButtonText: {
+    color: "#a67c28",
+    fontSize: 14,
+    fontWeight: "500",
+  },
+  preview: {
+    width: 100,
+    height: 100,
+    borderRadius: 10,
+    marginTop: 8,
   },
 });
