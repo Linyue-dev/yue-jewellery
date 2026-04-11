@@ -18,7 +18,7 @@ export async function initDb(db: SQLiteDatabase) {
     CREATE TABLE IF NOT EXISTS exchange_rate_cache (
         id INTEGER PRIMARY KEY,
         from_currency TEXT NOT NULL, -- base currency, e.g 'CAD'
-        to_currency TEXT NOT NULL, -- target currency, e.g 'CNY', 'USD', 'EUR'
+        to_currency TEXT NOT NULL UNIQUE, -- target currency, e.g 'CNY', 'USD', 'EUR'
         rate REAL NOT NULL,
         cached_at INTEGER NOT NULL -- Unix timestamp, expires after 24 hours
         );
