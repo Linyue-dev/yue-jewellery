@@ -259,3 +259,5 @@ This builds directly on the exchange rate API and 24-hour caching already implem
 - Logout → clear session → redirect to Login
 
 ## AI Usage
+
+- I figured out that `user_id` should not be added to `jewellery_items` because jewellery items are public, not personal data. I also wanted to show prices based on the user's region, but the API does not provide location info, so I asked ai for alternatives. Ai suggested a preferred currency selector that users set manually, so moving the currency selector from the detail screen to the user profile, The idea of separating admin and regular user roles was my own — admin manages the catalogue, users manage their favourites.
