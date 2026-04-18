@@ -222,7 +222,8 @@ cached_at INTEGER NOT NULL -- Unix timestamp, expires after 24 hours
 CREATE TABLE IF NOT EXISTS favourites (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id TEXT NOT NULL,
-  jewellery_id INTEGER NOT NULL
+  jewellery_id INTEGER NOT NULL,
+  FOREIGN KEY (jewellery_id) REFERENCES jewellery_items(id)
 );
 
 -- Per-user settings
