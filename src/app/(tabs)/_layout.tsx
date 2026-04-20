@@ -16,6 +16,7 @@ export default function TabsLayout() {
           ),
         }}
       />
+      
       {/* Public tab - always visible */}
       <Tabs.Screen
         name="(rates)"
@@ -42,29 +43,18 @@ export default function TabsLayout() {
             ),
           }}
         />
-        <Tabs.Screen
-          name="profile"
-          options={{
-            title: "Profile",
-            tabBarIcon: ({ color, size }) => (
-              <Ionicons name="person" size={size} color={color} />
-            ),
-          }}
-        />
       </Tabs.Protected>
 
-      {/* Login tab - only visible when logged out */}
-      <Tabs.Protected guard={!isLoggedIn}>
-        <Tabs.Screen
-          name="login"
-          options={{
-            title: "Login",
-            tabBarIcon: ({ color, size }) => (
-              <Ionicons name="log-in-outline" size={size} color={color} />
-            ),
-          }}
-        />
-      </Tabs.Protected>
+      {/* Public tab - content depend on isLogedIn, login shows profile, unlogin shows login page */}
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: "Profile",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="person" size={size} color={color} />
+          ),
+        }}
+      />
     </Tabs>
   );
 }
