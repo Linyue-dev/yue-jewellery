@@ -1,10 +1,13 @@
 import { router } from "expo-router";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { useAuth } from "../contexts/AuthContext";
 interface HeaderProps {
   onPressCreate?: () => void;
 }
 
 export default function Header({ onPressCreate }: HeaderProps) {
+  const { isAdmin } = useAuth();
+
   return (
     <View style={styles.container}>
       <View style={styles.left}>
@@ -14,14 +17,16 @@ export default function Header({ onPressCreate }: HeaderProps) {
         />
         <Text style={styles.title}>Yue Jewellery</Text>
       </View>
-      <Pressable style={styles.addButton} onPress={onPressCreate}>
-        <Text
-          onPress={() => router.push("/(tabs)/(home)/create")}
-          style={styles.addButtonText}
-        >
-          +
-        </Text>
-      </Pressable>
+      {isAdmin && (
+        <Pressable style={styles.addButton} onPress={onPressCreate}>
+          <Text
+            onPress={() => router.push("/(tabs)/(home)/create")}
+            style={styles.addButtonText}
+          >
+            +
+          </Text>
+        </Pressable>
+      )}
     </View>
   );
 }
