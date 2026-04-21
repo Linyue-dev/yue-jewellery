@@ -1,4 +1,4 @@
-import { Link } from "expo-router";
+import { Link, router } from "expo-router";
 import { useState } from "react";
 import { Alert, Button, Text, TextInput, View } from "react-native";
 import { useAuth } from "../../contexts/AuthContext";
@@ -23,7 +23,9 @@ export default function LoginScreen() {
     if (error) {
       // Show appropriate error message.
       Alert.alert("Error", error);
+      return;
     }
+    router.replace("/(tabs)/(home)");
   };
 
   return (
