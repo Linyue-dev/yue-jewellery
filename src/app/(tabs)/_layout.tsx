@@ -3,7 +3,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 
 export default function TabsLayout() {
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, isAdmin } = useAuth();
   return (
     <Tabs screenOptions={{ headerShown: false }}>
       {/* Public tab - always visible */}
@@ -16,7 +16,7 @@ export default function TabsLayout() {
           ),
         }}
       />
-      
+
       {/* Public tab - always visible */}
       <Tabs.Screen
         name="(rates)"
@@ -33,7 +33,7 @@ export default function TabsLayout() {
       />
 
       {/* Protected tabs - only visible when logged in */}
-      <Tabs.Protected guard={isLoggedIn}>
+      <Tabs.Protected guard={isLoggedIn && !isAdmin}>
         <Tabs.Screen
           name="(favourites)"
           options={{

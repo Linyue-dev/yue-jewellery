@@ -7,6 +7,7 @@ interface AuthContextType {
   session: Session | null;
   isLoading: boolean;
   isLoggedIn: boolean;
+  isAdmin: boolean; // add admin role
   signUp: (email: string, password: string) => Promise<{ error?: string }>;
   signIn: (email: string, password: string) => Promise<{ error?: string }>;
   signOut: () => Promise<void>;
@@ -67,6 +68,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         session,
         isLoading,
         isLoggedIn: !!user,
+        isAdmin: user?.user_metadata?.role === "admin", // add admin checking
         signUp,
         signIn,
         signOut,
