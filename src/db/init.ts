@@ -11,7 +11,6 @@ export async function initDb(db: SQLiteDatabase) {
         description TEXT,
         price REAL NOT NULL,
         photo TEXT,
-        is_favourite INTEGER DEFAULT 0,
         created_at INTEGER NOT NULL
     );
 
@@ -21,23 +20,34 @@ export async function initDb(db: SQLiteDatabase) {
         to_currency TEXT NOT NULL UNIQUE, -- target currency, e.g 'CNY', 'USD', 'EUR'
         rate REAL NOT NULL,
         cached_at INTEGER NOT NULL -- Unix timestamp, expires after 24 hours
-        );
+    );
+
+    CREATE TABLE IF NOT EXISTS favourites (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL,
+    jewellery_id INTEGER NOT NULL,
+    FOREIGN KEY (jewellery_id) REFERENCES jewellery_items(id)
+    );
+
+    CREATE TABLE IF NOT EXISTS user_preferences (
+        user_id TEXT PRIMARY KEY,
+        preferred_currency TEXT DEFAULT 'CAD'
+    );
   `);
 
   const count = await db.getFirstAsync<{ count: number }>(
     "SELECT COUNT(*) as count FROM jewellery_items",
   );
   if (count?.count === 0) {
-    for (const item of jewelleryData) {
+    for (const item of jewelleryData) { 
       await db.runAsync(
-        "INSERT INTO jewellery_items (title, category, description, price, photo, is_favourite, created_at) VALUES(?,?,?,?,?,?,?)",
+        "INSERT INTO jewellery_items (title, category, description, price, photo, created_at) VALUES(?,?,?,?,?,?)",
         [
           item.title,
           item.category,
           item.description,
           item.price,
           item.photo,
-          item.isFavourite ? 1 : 0,
           Date.now(),
         ],
       );

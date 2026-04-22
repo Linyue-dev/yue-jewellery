@@ -12,5 +12,4 @@ export interface JewelleryItem {
   description: string;
   price: number;
   photo: string;
-  isFavourite: boolean;
 }
