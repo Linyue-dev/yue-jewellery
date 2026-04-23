@@ -38,7 +38,6 @@ export async function getAllItems(
     description: string;
     price: number;
     photo: string;
-    is_favourite: number;
   }>("SELECT * FROM jewellery_items");
 
   return rows.map((row) => ({
@@ -48,7 +47,6 @@ export async function getAllItems(
     description: row.description,
     price: row.price,
     photo: row.photo,
-    isFavourite: row.is_favourite === 1,  // ← 0/1 transfer to boolean
   }));
 }
 
@@ -63,14 +61,13 @@ export async function insertItem(
   item: Omit<JewelleryItem, "id">,
 ): Promise<number> {
   const result = await db.runAsync(
-    "INSERT INTO jewellery_items (title, category, description, price, photo, is_favourite, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    "INSERT INTO jewellery_items (title, category, description, price, photo, created_at) VALUES (?, ?, ?, ?, ?, ?)",
     [
       item.title,
       item.category,
       item.description,
       item.price,
       item.photo,
-      item.isFavourite ? 1 : 0,
       Date.now(),
     ],
   );
@@ -91,14 +88,13 @@ export async function updateItem(
   changes: Omit<JewelleryItem, "id">,
 ): Promise<void> {
   await db.runAsync(
-    "UPDATE jewellery_items SET title=?, category=?, description=?, price=?, photo=?, is_favourite=? WHERE id=?",
+    "UPDATE jewellery_items SET title=?, category=?, description=?, price=?, photo=? WHERE id=?",
     [
       changes.title,
       changes.category,
       changes.description,
       changes.price,
       changes.photo,
-      changes.isFavourite ? 1 : 0,
       id,
     ],
   );
@@ -119,23 +115,91 @@ export async function deleteItem(
 }
 
 /**
- * Toggles or sets the favourite status of a jewellery item.
- *
- * @param db - The SQLite database instance.
- * @param id - The ID of the item.
- * @param value - The new favourite status (true = favourite, false = not favourite).
- * @returns A promise that resolves when the update is complete.
+ * Add a jewellery item to user's favourites
+ * @param - db The SQLite database instance.
+ * @param - userId The ID of user
+ * @param - jewelleryId The ID of the item
  */
-export async function toggleFavourite(
+export async function addFavourite(
   db: SQLiteDatabase,
-  id: number,
-  value: boolean,
+  userId: string,
+  jewelleryId: number,
 ): Promise<void> {
-  await db.runAsync("UPDATE jewellery_items SET is_favourite=? WHERE id=?", [
-    value ? 1 : 0,
-    id,
-  ]);
+  await db.runAsync(
+    "INSERT OR IGNORE INTO  favourites (user_id, jewellery_id) VALUES (?,?)",
+    [userId, jewelleryId],
+  );
 }
+/**
+ * Remove a jewellery item from user's favourites
+ * @param -  db The SQLite database instance.
+ * @param -  userId The ID of user
+ * @param -  jewelleryId The ID of the item
+ */
+export async function removeFavourite(
+  db: SQLiteDatabase,
+  userId: string,
+  jewelleryId: number,
+): Promise<void> {
+  await db.runAsync(
+    "DELETE FROM favourites WHERE user_id = ? AND jewellery_id = ?",
+    [userId, jewelleryId],
+  );
+}
+
+/**
+ * Get all favourite items for a specific user
+ * @param -  db The SQLite database instance.
+ * @param -  userId The ID of user
+ * @returns -  returns an array of JewelleryItem objects
+ */
+export async function getFavourites(
+  db: SQLiteDatabase,
+  userId: string,
+): Promise<JewelleryItem[]> {
+  const rows = await db.getAllAsync<{
+    id: number;
+    title: string;
+    category: string;
+    description: string;
+    price: number;
+    photo: string;
+  }>(
+    `SELECT j.* FROM jewellery_items j
+     JOIN favourites f ON j.id = f.jewellery_id
+     WHERE f.user_id = ?`,
+    [userId],
+  );
+
+  return rows.map((row) => ({
+    id: row.id,
+    title: row.title,
+    category: row.category as Category,
+    description: row.description,
+    price: row.price,
+    photo: row.photo,
+  }));
+}
+
+/**
+ * Check if a specific item is favourited by a user
+ * @param -  db The SQLite database instance.
+ * @param -  userId The ID of user
+ * @param -  jewelleryId The ID of the item
+ * @returns  returns true or false
+ */
+export async function isFavourite(
+  db: SQLiteDatabase,
+  userId: string,
+  jewelleryId: number,
+): Promise<boolean> {
+  const row = await db.getFirstAsync<{ count: number }>(
+    "SELECT COUNT(*) as count FROM favourites WHERE user_id = ? AND jewellery_id = ?",
+    [userId, jewelleryId],
+  );
+  return (row?.count ?? 0) > 0;
+}
+
 // TTL = Time To Live (how long cached data remains valid before needing refresh)
 // Exchange Rates update one per day, so 24 hours is a reasonable cache duration
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours in milliseconds
@@ -191,4 +255,38 @@ export async function cacheData(
       [data.base, currency, rate, now],
     );
   }
+}
+
+/**
+ * Get preferred currency for a user, defaults to CAD
+ * @param db - The SQLite database instance.
+ * @param userId -  The ID of user
+ * @returns
+ */
+export async function getPreferredCurrency(
+  db: SQLiteDatabase,
+  userId: string,
+): Promise<string> {
+  const row = await db.getFirstAsync<{ preferred_currency: string }>(
+    "SELECT preferred_currency FROM user_preferences WHERE user_id = ?",
+    [userId],
+  );
+  return row?.preferred_currency ?? "CAD";
+}
+
+/**
+ * Save preferred currency for a user
+ * @param db - The SQLite database instance.
+ * @param userId -  The ID of user
+ * @param currency -  The preferred currency code (e.g. 'CAD', 'CNY', 'USD').
+ */
+export async function setPreferredCurrency(
+  db: SQLiteDatabase,
+  userId: string,
+  currency: string,
+): Promise<void> {
+  await db.runAsync(
+    "INSERT OR REPLACE INTO user_preferences (user_id, preferred_currency) VALUES (?, ?)",
+    [userId, currency],
+  );
 }
