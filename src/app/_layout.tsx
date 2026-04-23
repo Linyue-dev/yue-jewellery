@@ -4,8 +4,9 @@ import { SQLiteProvider, useSQLiteContext } from "expo-sqlite";
 import React from "react";
 import { AuthProvider } from "../contexts/AuthContext";
 import { initDb } from "../db/init";
-import { JewelleryProvider } from "../state/JewelleryContext";
 import { ApiProvider } from "../state/apiContext";
+import { JewelleryProvider } from "../state/JewelleryContext";
+import { UserPreferenceProvider } from "../state/UserPreferenceContext";
 
 function Container() {
   const db = useSQLiteContext();
@@ -14,10 +15,12 @@ function Container() {
     <AuthProvider>
       <JewelleryProvider>
         <ApiProvider>
-          <Stack>
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-          </Stack>
+          <UserPreferenceProvider>
+            <Stack>
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              <Stack.Screen name="(auth)" options={{ headerShown: false }} />
+            </Stack>
+          </UserPreferenceProvider>
         </ApiProvider>
       </JewelleryProvider>
     </AuthProvider>
