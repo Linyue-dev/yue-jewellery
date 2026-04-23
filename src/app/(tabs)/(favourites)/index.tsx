@@ -1,6 +1,8 @@
+import { useAuth } from "@/src/contexts/AuthContext";
+import { useJewellery } from "@/src/state/JewelleryContext";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { useContext, useState } from "react";
+import { useEffect, useState } from "react";
 import { StyleSheet, TextInput, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import CardView from "../../../components/CardView";
@@ -9,7 +11,6 @@ import Header from "../../../components/Header";
 import ListView from "../../../components/ListView";
 import SortButton, { SortOption } from "../../../components/SortButton";
 import ViewToggle from "../../../components/ViewToggle";
-import { JewelleryContext } from "../../../state/JewelleryContext";
 import { Category } from "../../../types/jewelleryItem";
 
 /**
@@ -23,10 +24,6 @@ import { Category } from "../../../types/jewelleryItem";
  * - Navigates to the create item screen
  */
 export default function App() {
-  /** Get all jewellery items from global context */
-  const { items } = useContext(JewelleryContext)!;
-  /** Get favourite jewellery items from global context */
-  const favourites = items.filter((item) => item.isFavourite === true);
   /** Controls whether items are shown as cards or list rows */
   const [viewMode, setViewMode] = useState<"list" | "card">("card");
   /** Stores the currently selected category filter */
@@ -36,6 +33,15 @@ export default function App() {
   /** Stores the currently selected sorting option */
   const [selectedSort, setSelectedSort] = useState<SortOption>("default");
 
+  const { favourites, loadFavourites } = useJewellery();
+  const { user } = useAuth();
+
+  // Load favourites when screen mounts or user changes
+  useEffect(() => {
+    if (user) {
+      loadFavourites(user.id);
+    }
+  }, [user]);
   /**
    * Filters items by category.
    * If "all" is selected, all items are displayed.
