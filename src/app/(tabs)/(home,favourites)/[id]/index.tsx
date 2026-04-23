@@ -1,32 +1,34 @@
+import { useAuth } from "@/src/contexts/AuthContext";
 import { useRates } from "@/src/state/apiContext";
 import { useJewellery } from "@/src/state/JewelleryContext";
+import { useUserPreference } from "@/src/state/UserPreferenceContext";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
-import {
-  Alert,
-  Image,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { useEffect, useState } from "react";
+import { Alert, Image, ScrollView, StyleSheet, Text, View } from "react-native";
 
 export default function ProductionDetailScreen() {
   const { id } = useLocalSearchParams();
-  const { items, deleteItem, toggleFavourite } = useJewellery();
+  const { items, deleteItem, addFavourite, removeFavourite, isFavourite } =
+    useJewellery();
   const item = items.find((item) => item.id === Number(id));
   const { data } = useRates();
-  const [showConverter, setShowConverter] = useState(false);
-  const [selectedCurrency, setSelectedCurrency] = useState<
-    "CNY" | "USD" | "EUR"
-  >("CNY");
-  const currencies = ["CNY", "USD", "EUR"] as const;
-  const convertedPrice =
-    showConverter && item && data
-      ? (item.price * data.rates[selectedCurrency]).toFixed(2)
-      : null;
+  const { preferredCurrency } = useUserPreference();
+  const convertedPrice = data
+    ? preferredCurrency === "CAD"
+      ? item?.price.toFixed(2)
+      : (
+          item!.price * data.rates[preferredCurrency as keyof typeof data.rates]
+        ).toFixed(2)
+    : item?.price.toFixed(2);
+
+  const { user, isAdmin } = useAuth();
+  const [favourited, setFavourited] = useState(false);
+  useEffect(() => {
+    if (user && item) {
+      isFavourite(user.id, item.id).then(setFavourited);
+    }
+  }, [user, item]);
 
   const handleUpdate = () => {
     router.push(`/(home)/${id}/edit`);
@@ -44,6 +46,19 @@ export default function ProductionDetailScreen() {
     ]);
   };
 
+  const handleToggleFavourite = async () => {
+    if (!user) {
+      router.push("/(auth)/login");
+      return;
+    }
+    if (favourited) {
+      await removeFavourite(user.id, Number(id));
+    } else {
+      await addFavourite(user.id, Number(id));
+    }
+    setFavourited(!favourited);
+  };
+
   return (
     <ScrollView style={styles.container}>
       <View style={styles.container}>
@@ -51,11 +66,11 @@ export default function ProductionDetailScreen() {
         <View>
           <Image source={{ uri: item?.photo }} style={styles.image} />
           <Ionicons
-            name={item?.isFavourite ? "heart" : "heart-outline"}
+            name={favourited ? "heart" : "heart-outline"}
             size={28}
-            color={item?.isFavourite ? "red" : "white"}
+            color={favourited ? "red" : "white"}
             style={styles.heartIcon}
-            onPress={() => toggleFavourite(Number(id))}
+            onPress={handleToggleFavourite}
           />
         </View>
         {/* Product item info */}
@@ -65,53 +80,26 @@ export default function ProductionDetailScreen() {
           <Text style={styles.description}>{item?.description}</Text>
 
           {/* Price + currency converter */}
-          <Text style={styles.price}>${item?.price} CAD</Text>
-          {/* click to convert */}
-          <Pressable onPress={() => setShowConverter(!showConverter)}>
-            <Text style={styles.convertToggle}>
-              {showConverter ? "Hide converter ▲" : "Convert currency ▼"}
-            </Text>
-          </Pressable>
-          {showConverter && convertedPrice && (
-            <View style={styles.currencyRow}>
-              <Text style={styles.converted}>
-                ≈ {convertedPrice} {selectedCurrency}
-              </Text>
-              <View style={styles.convertedButton}>
-                {currencies.map((currency) => (
-                  <Pressable
-                    key={currency}
-                    onPress={() => setSelectedCurrency(currency)}
-                    style={[
-                      styles.currencyButton,
-                      selectedCurrency === currency &&
-                        styles.convertedButtonActive,
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.convertedButtonText,
-                        selectedCurrency === currency &&
-                          styles.convertedButtonTextActive,
-                      ]}
-                    >
-                      {currency}
-                    </Text>
-                  </Pressable>
-                ))}
-              </View>
-            </View>
-          )}
+          <Text style={styles.price}>
+            {convertedPrice} {preferredCurrency}
+          </Text>
         </View>
-        <View style={styles.actions}>
-          <Ionicons
-            name="pencil"
-            size={24}
-            color="#a67c28"
-            onPress={handleUpdate}
-          />
-          <Ionicons name="trash" size={24} color="red" onPress={handleDelete} />
-        </View>
+        {isAdmin && (
+          <View style={styles.actions}>
+            <Ionicons
+              name="pencil"
+              size={24}
+              color="#a67c28"
+              onPress={handleUpdate}
+            />
+            <Ionicons
+              name="trash"
+              size={24}
+              color="red"
+              onPress={handleDelete}
+            />
+          </View>
+        )}
       </View>
     </ScrollView>
   );
@@ -161,50 +149,5 @@ const styles = StyleSheet.create({
     padding: 16,
     borderTopWidth: 1,
     borderTopColor: "#f0f0f0",
-  },
-  converted: {
-    fontSize: 16,
-    color: "#888",
-    marginTop: 4,
-  },
-  convertedText: {
-    fontSize: 16,
-    color: "#888",
-  },
-  convertedCurrency: {
-    flexDirection: "row",
-    gap: 6,
-  },
-  convertedButton: {
-    flexDirection: "row",
-    gap: 6,
-  },
-  convertedButtonActive: {
-    backgroundColor: "#C9A96E",
-  },
-  convertedButtonText: {
-    color: "#a67c28",
-    fontSize: 12,
-    fontWeight: "600",
-  },
-  convertedButtonTextActive: {
-    color: "white",
-  },
-  convertToggle: {
-    color: "#C9A96E",
-    fontSize: 14,
-    marginTop: 6,
-  },
-  currencyRow: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    marginTop: 8,
-  },
-  currencyButton: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 6,
-    backgroundColor: "#f0e6d3",
   },
 });
