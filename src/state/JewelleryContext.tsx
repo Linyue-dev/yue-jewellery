@@ -13,15 +13,18 @@ import { initialState, jewelleryReducer } from "./reducer";
  * Defines the shape of the Jewellery context.
  * Provides jewellery items state and CRUD operations to child components.
  */
-
 type JewelleryContextType = {
   items: JewelleryItem[];
+  favourites: JewelleryItem[];
   isLoading: boolean;
   error: string | null;
   addItem: (item: Omit<JewelleryItem, "id">) => Promise<void>;
   updateItem: (updated: JewelleryItem) => Promise<void>;
   deleteItem: (id: number) => Promise<void>;
-  toggleFavourite: (id: number) => Promise<void>;
+  addFavourite: (userId: string, jewelleryId: number) => Promise<void>;
+  removeFavourite: (userId: string, jewelleryId: number) => Promise<void>;
+  isFavourite: (userId: string, jewelleryId: number) => Promise<boolean>;
+  loadFavourites: (userId: string) => Promise<void>;
 };
 
 /**
@@ -107,18 +110,64 @@ export function JewelleryProvider({ children }: { children: ReactNode }) {
       }
     }
   };
+
   /**
-   * Toggle the favourite status of a jewellery item.
-   *
-   * @param id - The ID of the jewellery item to toggle.
+   * Adds a jewellery item to the user's favourites.
+   * @param userId - The Supabase user ID.
+   * @param jewelleryId - The ID of the jewellery item to add.
    */
-  const toggleFavourite = async (id: number) => {
+  const addFavourite = async (userId: string, jewelleryId: number) => {
     try {
-      const item = state.items.find((i) => i.id === id);
-      if (!item) return;
-      const changes = { ...item, isFavourite: !item.isFavourite };
-      await Repository.updateItem(db, id, changes);
-      dispatch({ type: "updateSuccess", payload: changes });
+      await Repository.addFavourite(db, userId, jewelleryId);
+      // reload favourites
+      const updated = await Repository.getFavourites(db, userId);
+      dispatch({ type: "loadFavouritesSuccess", payload: updated });
+    } catch (err) {
+      if (!Repository.isClosedResourceSqliteError(err)) {
+        console.error("DB Error:", err);
+      }
+    }
+  };
+
+  /**
+   * Removes a jewellery item from the user's favourites.
+   * @param userId - The Supabase user ID.
+   * @param jewelleryId - The ID of the jewellery item to remove.
+   */
+  const removeFavourite = async (userId: string, jewelleryId: number) => {
+    try {
+      await Repository.removeFavourite(db, userId, jewelleryId);
+      const updated = await Repository.getFavourites(db, userId);
+      dispatch({ type: "loadFavouritesSuccess", payload: updated });
+    } catch (err) {
+      if (!Repository.isClosedResourceSqliteError(err)) {
+        console.error("DB Error:", err);
+      }
+    }
+  };
+
+  /**
+   * Checks if a specific jewellery item is in the user's favourites.
+   * @param userId - The Supabase user ID.
+   * @param jewelleryId - The ID of the jewellery item to check.
+   * @returns True if the item is favourited, false otherwise.
+   */
+  const isFavourite = async (
+    userId: string,
+    jewelleryId: number,
+  ): Promise<boolean> => {
+    return await Repository.isFavourite(db, userId, jewelleryId);
+  };
+
+  /**
+   * Loads all favourite items for a specific user from the database.
+   * Should be called when the user logs in or navigates to the Favourites tab.
+   * @param userId - The Supabase user ID.
+   */
+  const loadFavourites = async (userId: string) => {
+    try {
+      const items = await Repository.getFavourites(db, userId);
+      dispatch({ type: "loadFavouritesSuccess", payload: items });
     } catch (err) {
       if (!Repository.isClosedResourceSqliteError(err)) {
         console.error("DB Error:", err);
@@ -133,12 +182,16 @@ export function JewelleryProvider({ children }: { children: ReactNode }) {
     <JewelleryContext.Provider
       value={{
         items: state.items,
+        favourites: state.favourites,
         isLoading: state.isLoading,
         error: state.error,
         addItem,
         updateItem,
         deleteItem,
-        toggleFavourite,
+        addFavourite,
+        removeFavourite,
+        isFavourite,
+        loadFavourites,
       }}
     >
       {children}

@@ -3,6 +3,7 @@ import { JewelleryItem } from "../types/jewelleryItem";
 // REDUCER: State management
 export type JewelleryState = {
   items: JewelleryItem[];
+  favourites: JewelleryItem[];
   isLoading: boolean;
   error: string | null;
 };
@@ -10,6 +11,7 @@ export type JewelleryState = {
 // Initial state for the jewellery reducer
 export const initialState: JewelleryState = {
   items: [],
+  favourites: [],
   isLoading: false,
   error: null,
 };
@@ -22,7 +24,8 @@ export type JewelleryAction =
   | { type: "loadError"; payload: string }
   | { type: "addSuccess"; payload: JewelleryItem }
   | { type: "updateSuccess"; payload: JewelleryItem }
-  | { type: "removeSuccess"; payload: { id: number } };
+  | { type: "removeSuccess"; payload: { id: number } }
+  | { type: "loadFavouritesSuccess"; payload: JewelleryItem[] };
 
 /**
  * Implement jewelleryReducer - handle all 6 action types with immutable updates
@@ -76,6 +79,9 @@ export function jewelleryReducer(
         ...state,
         items: state.items.filter((item) => item.id !== action.payload.id),
       };
+
+    case "loadFavouritesSuccess":
+      return { ...state, favourites: action.payload };
 
     default:
       return state;
