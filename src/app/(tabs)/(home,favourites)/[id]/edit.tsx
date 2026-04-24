@@ -4,7 +4,14 @@ import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Image, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 /**
  * Screen for editing an existing jewellery item.
  *
@@ -23,7 +30,7 @@ export default function EditScreen() {
   const [price, setPrice] = useState(item?.price ?? "");
   const [photoUrl, setPhotoUrl] = useState(item?.photo ?? "");
 
-   const pickImage = async () => {
+  const pickImage = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ImagePicker.MediaTypeOptions.Images,
       allowsEditing: true,
@@ -47,7 +54,6 @@ export default function EditScreen() {
       price: Number(price),
       description,
       photo: photoUrl,
-      isFavourite: item?.isFavourite ?? false,
     });
     router.back();
   };
@@ -82,9 +88,16 @@ export default function EditScreen() {
       />
 
       <Text style={styles.label}>Image URL</Text>
-      <TextInput style={styles.input} value={photoUrl} onChangeText={setPhotoUrl} placeholder="Enter image URL..." />
+      <TextInput
+        style={styles.input}
+        value={photoUrl}
+        onChangeText={setPhotoUrl}
+        placeholder="Enter image URL..."
+      />
 
-      <Text style={{ textAlign: 'center', color: '#999', marginVertical: 8 }}>— or —</Text>
+      <Text style={{ textAlign: "center", color: "#999", marginVertical: 8 }}>
+        — or —
+      </Text>
 
       <Pressable style={styles.imageButton} onPress={pickImage}>
         <Ionicons name="image-outline" size={18} color="#a67c28" />
@@ -94,7 +107,7 @@ export default function EditScreen() {
       {photoUrl ? (
         <Image source={{ uri: photoUrl }} style={styles.preview} />
       ) : null}
-      
+
       {/* Submit button */}
       <Pressable style={styles.button} onPress={handleSubmit}>
         <Text style={styles.buttonText}>Save</Text>
@@ -145,14 +158,14 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   imageButton: {
-  flexDirection: "row",
-  alignItems: "center",
-  borderWidth: 1,
-  borderColor: "#C9A96E",
-  borderRadius: 10,
-  padding: 10,
-  marginTop: 12,
-  gap: 8,
+    flexDirection: "row",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#C9A96E",
+    borderRadius: 10,
+    padding: 10,
+    marginTop: 12,
+    gap: 8,
   },
   imageButtonText: {
     color: "#a67c28",

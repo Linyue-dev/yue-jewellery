@@ -65,13 +65,15 @@ export default function ProductionDetailScreen() {
         {/* Image + heart icon */}
         <View>
           <Image source={{ uri: item?.photo }} style={styles.image} />
-          <Ionicons
-            name={favourited ? "heart" : "heart-outline"}
-            size={28}
-            color={favourited ? "red" : "white"}
-            style={styles.heartIcon}
-            onPress={handleToggleFavourite}
-          />
+          {!isAdmin && (
+            <Ionicons
+              name={favourited ? "heart" : "heart-outline"}
+              size={28}
+              color={favourited ? "red" : "white"}
+              style={styles.heartIcon}
+              onPress={handleToggleFavourite}
+            />
+          )}
         </View>
         {/* Product item info */}
         <View style={styles.info}>
