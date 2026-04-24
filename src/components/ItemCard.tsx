@@ -1,4 +1,6 @@
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { useRates } from "../state/apiContext";
+import { useUserPreference } from "../state/UserPreferenceContext";
 import { JewelleryItem } from "../types/jewelleryItem";
 
 /**
@@ -14,7 +16,14 @@ interface ItemCardProps {
  */
 export default function ItemCard(props: ItemCardProps) {
   const item = props.item;
-
+  const { preferredCurrency } = useUserPreference();
+  const { data } = useRates();
+  const convertedPrice =
+    data && preferredCurrency !== "CAD"
+      ? (
+          item.price * data.rates[preferredCurrency as keyof typeof data.rates]
+        ).toFixed(2)
+      : item.price.toFixed(2);
   return (
     <Pressable onPress={props.onPress} style={{ flex: 1 }}>
       <View style={styles.card}>
@@ -29,7 +38,9 @@ export default function ItemCard(props: ItemCardProps) {
           <Text style={styles.description} numberOfLines={2}>
             {item.description}
           </Text>
-          <Text style={styles.price}>${item.price}</Text>
+          <Text style={styles.price}>
+            {convertedPrice} {preferredCurrency}
+          </Text>
         </View>
       </View>
     </Pressable>

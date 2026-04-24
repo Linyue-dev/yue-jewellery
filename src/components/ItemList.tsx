@@ -1,4 +1,6 @@
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { useUserPreference } from "../state/UserPreferenceContext";
+import { useRates } from "../state/apiContext";
 import { JewelleryItem } from "../types/jewelleryItem";
 
 /**
@@ -13,13 +15,25 @@ interface ItemListProp {
  */
 export default function ItemList(props: ItemListProp) {
   const item = props.item;
+  const { preferredCurrency } = useUserPreference();
+  const { data } = useRates();
+
+  const convertedPrice =
+    data && preferredCurrency !== "CAD"
+      ? (
+          item.price * data.rates[preferredCurrency as keyof typeof data.rates]
+        ).toFixed(2)
+      : item.price.toFixed(2);
+
   return (
     <Pressable onPress={props.onPress} style={{ flex: 1 }}>
       <View style={styles.list}>
         <Image source={{ uri: item.photo }} style={styles.image} />
         <View style={styles.info}>
           <Text style={styles.title}>{item.title}</Text>
-          <Text style={styles.price}>{item.price}</Text>
+          <Text style={styles.price}>
+            {convertedPrice} {preferredCurrency}
+          </Text>
         </View>
       </View>
     </Pressable>

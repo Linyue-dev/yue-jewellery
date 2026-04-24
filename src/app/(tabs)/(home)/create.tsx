@@ -9,7 +9,7 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  View
+  View,
 } from "react-native";
 import { useJewellery } from "../../../state/JewelleryContext";
 
@@ -58,7 +58,6 @@ export default function CreateScreen() {
       price: Number(price),
       description,
       photo: photoUrl || "",
-      isFavourite: false,
     };
 
     addItem(newItem);
@@ -113,9 +112,11 @@ export default function CreateScreen() {
         onChangeText={setPhotoUrl}
         value={photoUrl}
       />
-      
-      <Text style={{ textAlign: 'center', color: '#999', marginVertical: 8 }}>— or —</Text>
-      
+
+      <Text style={{ textAlign: "center", color: "#999", marginVertical: 8 }}>
+        — or —
+      </Text>
+
       {/* Button to open image picker */}
       <Pressable style={styles.imageButton} onPress={pickImage}>
         <Ionicons name="image-outline" size={18} color="#a67c28" />
