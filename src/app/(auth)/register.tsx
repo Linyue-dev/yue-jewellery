@@ -38,6 +38,10 @@ export default function RegisterScreen() {
       // Show appropriate error message.
       Alert.alert("Error", error);
     }
+    Alert.alert(
+      "Success",
+      "Account created! Please check your email to confirm.",
+    );
   };
 
   return (
@@ -78,11 +82,12 @@ export default function RegisterScreen() {
           style={[styles.button, loading && styles.buttonDisabled]}
           onPress={handleRegister}
           disabled={loading}
-        />
-        <Text style={styles.buttonText}>
-          {loading ? "Creating account..." : "Register"}
-        </Text>
-
+        >
+          <Text style={styles.buttonText}>
+            {loading ? "Creating account..." : "Register"}
+          </Text>
+        </Pressable>
+        
         <Link href="/(auth)/login" style={styles.link}>
           <Text style={styles.linkText}>Already have an account? Login</Text>
         </Link>
