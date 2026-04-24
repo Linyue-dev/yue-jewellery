@@ -1,4 +1,4 @@
-import { Link } from "expo-router";
+import { Link, router } from "expo-router";
 import { useState } from "react";
 import { Alert, Pressable, StyleSheet, Text, TextInput } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
@@ -38,10 +38,7 @@ export default function RegisterScreen() {
       // Show appropriate error message.
       Alert.alert("Error", error);
     }
-    Alert.alert(
-      "Success",
-      "Account created! Please check your email to confirm.",
-    );
+    router.replace("/(auth)/login");
   };
 
   return (
@@ -87,7 +84,7 @@ export default function RegisterScreen() {
             {loading ? "Creating account..." : "Register"}
           </Text>
         </Pressable>
-        
+
         <Link href="/(auth)/login" style={styles.link}>
           <Text style={styles.linkText}>Already have an account? Login</Text>
         </Link>
