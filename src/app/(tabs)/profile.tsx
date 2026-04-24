@@ -28,7 +28,7 @@ export default function ProfileScreen() {
             onPress={() => router.push("/(auth)/register")}
             style={styles.button}
           >
-            <Text>Register</Text>
+            <Text style={styles.buttonText}>Register</Text>
           </Pressable>
         </SafeAreaView>
       </SafeAreaProvider>
