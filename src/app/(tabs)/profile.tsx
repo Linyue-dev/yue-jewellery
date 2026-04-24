@@ -39,7 +39,8 @@ export default function ProfileScreen() {
     <SafeAreaProvider>
       <SafeAreaView style={styles.container}>
         <Text style={styles.title}>Profile</Text>
-        <Text>{user?.email}</Text>
+        <Text style={styles.email}>{user?.email}</Text>
+        {isAdmin && <Text style={styles.role}>Admin</Text>}
         {/* Currency picker - only for normal users */}
         {!isAdmin && (
           <View style={styles.section}>
@@ -91,6 +92,11 @@ const styles = StyleSheet.create({
   email: {
     fontSize: 14,
     color: "#888",
+    marginBottom: 8,
+  },
+  role: {
+    color: "#888",
+    fontSize: 14,
     marginBottom: 24,
   },
   section: {
